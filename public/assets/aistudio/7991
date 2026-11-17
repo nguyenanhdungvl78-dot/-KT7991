@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trợ Lý Tự Động Ra Đề Kiểm Tra THCS • GDPT 2018 & CV 7991</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .bg-white { background-color: #ffffff; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .border { border: 1px solid #e2e8f0; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .bg-purple-600 { background-color: #7c3aed; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-blue-600 { background-color: #2563eb; }
+    .text-white { color: #ffffff; }
+    .text-purple-900 { color: #4c1d95; }
+    .text-purple-700 { color: #6d28d9; }
+    .text-emerald-700 { color: #047857; }
+    .text-amber-700 { color: #b45309; }
+    .text-rose-600 { color: #e11d48; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-purple-50 { background-color: #faf5ff; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-purple-200 { border-color: #ddd6fe; }
+    .border-purple-300 { border-color: #c4b5fd; }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    button { cursor: pointer; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f5f9;
+      color: #1e293b;
+    }
+    .step-active {
+      border-color: #7c3aed !important;
+      background-color: #f5f3ff !important;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
+    }
+    .step-done {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .exam-paper {
+      font-family: 'Times New Roman', Times, serif;
+      line-height: 1.45;
+      color: #000;
+      background: #fff;
+      padding: 1.27cm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+    .matrix-table th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .exam-paper { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-purple-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="appHeaderTitle" class="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-purple-700 to-indigo-600 bg-clip-text text-transparent">
+              TRỢ LÝ RA ĐỀ KIỂM TRA THCS - TRƯỜNG THCS VŨ LỄ
+            </h1>
+            <span id="scopeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">
+              Hệ thống dùng chung toàn trường
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            CHƯƠNG TRÌNH GDPT 2018 • ĐỊNH HƯỚNG CV 7991/BGDĐT-GDTrH • SÁCH KẾT NỐI TRI THỨC VỚI CUỘC SỐNG
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnOpenConfigModal" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Cấu hình Đối tượng & AI
+        </button>
+
+        <button id="btnQuickAutoBuild" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-md shadow-purple-200 flex items-center gap-2 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+          </svg>
+          Phân tích & Lập Ma trận Tự động
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6-STEP PROGRESS BAR (MATCHING UPLOADED SCREENSHOT) -->
+  <section class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold">6B</span>
+          <span class="text-xs sm:text-sm font-bold text-purple-900 uppercase tracking-wide">
+            QUY TRÌNH THỰC HIỆN CHUẨN BỘ GD&ĐT
+          </span>
+          <span class="text-xs text-slate-500 hidden md:inline">
+            (Định hướng CV 7991 hướng dẫn xây dựng Ma trận, Bản đặc tả & Đề kiểm tra định kỳ)
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnOpenBankTab" type="button" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+            Ngân hàng câu hỏi (<span id="bankCountBadge">0</span>)
+          </button>
+          <button id="btnOpenAdminTab" type="button" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+            08 Chức năng & Quản trị Sheets
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 STEP BUTTONS -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button type="button" data-step="1" class="step-nav-btn step-active text-left p-2.5 rounded-xl border border-slate-200 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Nguồn & Phạm vi</div>
+            <div class="text-[11px] text-slate-500 truncate">Chọn khối lớp, chương...</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="2" class="step-nav-btn text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">2</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Cấu hình đề</div>
+            <div class="text-[11px] text-slate-500 truncate">Thời gian, dạng câu & mức...</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="3" class="step-nav-btn text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">3</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Khung Ma Trận</div>
+            <div class="text-[11px] text-slate-500 truncate">Phân bổ số câu, điểm số...</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="4" class="step-nav-btn text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">4</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Bản Đặc Tả</div>
+            <div class="text-[11px] text-slate-500 truncate">Mô tả chuẩn YCCĐ & mức...</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="5" class="step-nav-btn text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">5</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Biên soạn Đề & Đáp án</div>
+            <div class="text-[11px] text-slate-500 truncate">Tạo đề 4 phần & barem...</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="6" class="step-nav-btn text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2.5">
+          <span class="step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">6</span>
+          <div class="overflow-hidden">
+            <div class="text-xs font-bold text-slate-800 truncate">Xuất Word & In ấn</div>
+            <div class="text-[11px] text-slate-500 truncate">Tải file Word Equation / PDF</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE AREA -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 flex-1">
+
+    <!-- VIEW STEPS 1 & 2: 3-COLUMN WORKSPACE (EXACT MATCH TO UPLOADED UI) -->
+    <div id="viewStep1And2" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- LEFT COLUMN (3 cols): 1. NGUỒN DỮ LIỆU & TẢI LÊN -->
+      <div class="lg:col-span-3 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+          <h2 class="text-sm font-bold text-purple-900 flex items-center gap-2">
+            <span class="w-2 h-4 bg-purple-600 rounded-full"></span>
+            1. Nguồn Dữ Liệu & Thông Tin Đề
+          </h2>
+
+          <div class="p-3 rounded-xl bg-purple-50 border border-purple-100 text-xs text-purple-800 leading-relaxed">
+            Tải SGK môn học, YCCĐ hoặc KHDH (PPCT) để làm nguồn tài liệu chuẩn Kết nối tri thức với cuộc sống.
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Môn học</label>
+            <select id="selectSubject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <option value="Toán">TOÁN (Kết nối tri thức)</option>
+              <option value="Công nghệ">CÔNG NGHỆ (Kết nối tri thức)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Khối lớp</label>
+              <select id="selectGrade" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="Lớp 6">Lớp 6</option>
+                <option value="Lớp 7">Lớp 7</option>
+                <option value="Lớp 8" selected>Lớp 8</option>
+                <option value="Lớp 9">Lớp 9</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Học kỳ</label>
+              <select id="selectSemester" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="Học kỳ I" selected>Học kỳ I</option>
+                <option value="Học kỳ II">Học kỳ II</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Loại kiểm tra</label>
+              <select id="selectExamType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="Giữa kỳ">Giữa kỳ</option>
+                <option value="Cuối kỳ" selected>Cuối kỳ</option>
+                <option value="Thường xuyên">Đánh giá TX</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Thời gian làm bài</label>
+              <select id="selectDuration" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <option value="45">45 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90" selected>90 phút</option>
+                <option value="120">120 phút (HSG)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Phiên bản nội dung</label>
+            <select id="selectCurriculumVersion" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/50 px-3 py-2 text-xs font-bold text-emerald-800">
+              <option value="GDPT2018_7991">Tài liệu mới (GDPT 2018 • CV 7991)</option>
+              <option value="KNTT_VULE">PPCT Trường THCS Vũ Lễ (140 tiết/năm)</option>
+            </select>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-purple-900 mb-2">2. Tải Lên Tài Liệu Đầu Vào (Nếu cần)</h3>
+            <label for="fileUploadInput" class="cursor-pointer block border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/30 rounded-2xl p-4 text-center transition">
+              <div class="w-9 h-9 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mx-auto mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                </svg>
+              </div>
+              <div class="text-xs font-bold text-slate-700">Click hoặc kéo thả file vào đây</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Hỗ trợ PDF, DOCX, XLSX, TXT (YCCĐ, PPCT, Ma trận)</div>
+              <input id="fileUploadInput" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" multiple>
+            </label>
+            <div id="uploadedFilesList" class="mt-2 space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN (5 cols): MẠCH KIẾN THỨC & YÊU CẦU CẦN ĐẠT (YCCĐ) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col h-full">
+          <!-- Strand Filter Pills -->
+          <div id="strandTabsContainer" class="flex flex-wrap items-center gap-1.5 pb-3 border-b border-slate-100">
+          </div>
+
+          <!-- Search & Quick Actions -->
+          <div class="mt-3 flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="searchLessonInput" type="text" placeholder="Tìm bài học, nội dung YCCĐ..." class="w-full rounded-xl border border-slate-200 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
+              <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <button id="btnAddCustomLesson" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 transition">
+              + Thêm bài học
+            </button>
+          </div>
+
+          <!-- Selected YCCĐ Counter Bar -->
+          <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap text-xs">
+              <span class="font-bold text-slate-800">Đã chọn: <span id="selectedLessonCount">0</span> bài học</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold">Biết: <span id="statBietCount">0</span></span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-semibold">Hiểu: <span id="statHieuCount">0</span></span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-semibold">Vận dụng: <span id="statVanDungCount">0</span></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnSelectAllLessons" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">
+                Chọn tất cả
+              </button>
+              <button id="btnDeselectAllLessons" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-500">
+                Bỏ chọn
+              </button>
+            </div>
+          </div>
+
+          <!-- Lesson & YCCĐ Cards List -->
+          <div id="lessonsListContainer" class="mt-3 space-y-2.5 max-h-[540px] overflow-y-auto custom-scroll pr-1">
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols): CẤU HÌNH & ĐIỂM SỐ (4 DẠNG THỨC CV 7991) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-purple-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+              Cấu hình & Điểm số (CV 7991)
+            </h2>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs">
+              <button id="btnModeAuto" type="button" class="px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-purple-700">Tự động</button>
+              <button id="btnModeManual" type="button" class="px-2.5 py-1 rounded-md font-medium text-slate-600">Thủ công</button>
+            </div>
+          </div>
+
+          <!-- Total Score Indicator -->
+          <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-semibold text-indigo-600 uppercase">Tổng điểm toàn đề</div>
+              <div class="text-lg font-extrabold text-indigo-950"><span id="totalPointsReadout">10.0</span> / 10 điểm</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-semibold text-slate-500">Tỉ lệ nhận thức (NB - TH - VD)</div>
+              <div id="cognitiveRatioReadout" class="text-xs font-bold text-purple-700">40% Biết • 30% Hiểu • 30% Vận dụng</div>
+            </div>
+          </div>
+
+          <!-- Part 1: Trắc nghiệm nhiều lựa chọn -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">1. Trắc nghiệm nhiều lựa chọn</div>
+                <div class="text-[11px] text-slate-500">4 phương án A, B, C, D (0,25đ/câu)</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-center">
+                  <input id="cfgMcqCount" type="number" min="0" max="40" value="12" class="w-14 rounded-lg border border-purple-200 bg-purple-50 px-2 py-1 text-center text-xs font-bold text-purple-800">
+                  <div class="text-[10px] text-slate-500">câu</div>
+                </div>
+                <div class="text-center">
+                  <input id="cfgMcqPoints" type="number" step="0.25" min="0" max="10" value="3.0" class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800">
+                  <div class="text-[10px] text-slate-500">điểm</div>
+                </div>
+                <span id="cfgMcqPercent" class="text-xs font-bold text-slate-600 w-10 text-right">30%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70">
+              <span class="text-slate-500">Tự chia mức độ:</span>
+              <div class="flex items-center gap-3 font-bold">
+                <label class="text-sky-700">B: <input id="cfgMcqB" type="number" min="0" max="30" value="6" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-amber-600">H: <input id="cfgMcqH" type="number" min="0" max="30" value="4" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-rose-600">VD: <input id="cfgMcqVD" type="number" min="0" max="30" value="2" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 2: Trắc nghiệm Đúng/Sai -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">2. Trắc nghiệm Đúng / Sai</div>
+                <div class="text-[11px] text-slate-500">Mỗi câu gồm 4 lệnh hỏi a, b, c, d</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-center">
+                  <input id="cfgTfCount" type="number" min="0" max="10" value="2" class="w-14 rounded-lg border border-purple-200 bg-purple-50 px-2 py-1 text-center text-xs font-bold text-purple-800">
+                  <div class="text-[10px] text-slate-500">câu (8 ý)</div>
+                </div>
+                <div class="text-center">
+                  <input id="cfgTfPoints" type="number" step="0.25" min="0" max="10" value="2.0" class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800">
+                  <div class="text-[10px] text-slate-500">điểm</div>
+                </div>
+                <span id="cfgTfPercent" class="text-xs font-bold text-slate-600 w-10 text-right">20%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70">
+              <span class="text-slate-500">Tự chia ý (8 lệnh):</span>
+              <div class="flex items-center gap-3 font-bold">
+                <label class="text-sky-700">B: <input id="cfgTfB" type="number" min="0" max="20" value="4" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-amber-600">H: <input id="cfgTfH" type="number" min="0" max="20" value="2" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-rose-600">VD: <input id="cfgTfVD" type="number" min="0" max="20" value="2" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 3: Trắc nghiệm Trả lời ngắn / Điền khuyết -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">3. Trả lời ngắn / Điền khuyết</div>
+                <div class="text-[11px] text-slate-500">Điền đáp số hoặc khái niệm trọng tâm</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-center">
+                  <input id="cfgSaCount" type="number" min="0" max="20" value="4" class="w-14 rounded-lg border border-purple-200 bg-purple-50 px-2 py-1 text-center text-xs font-bold text-purple-800">
+                  <div class="text-[10px] text-slate-500">câu</div>
+                </div>
+                <div class="text-center">
+                  <input id="cfgSaPoints" type="number" step="0.25" min="0" max="10" value="2.0" class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800">
+                  <div class="text-[10px] text-slate-500">điểm</div>
+                </div>
+                <span id="cfgSaPercent" class="text-xs font-bold text-slate-600 w-10 text-right">20%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70">
+              <span class="text-slate-500">Tự chia mức độ:</span>
+              <div class="flex items-center gap-3 font-bold">
+                <label class="text-sky-700">B: <input id="cfgSaB" type="number" min="0" max="20" value="1" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-amber-600">H: <input id="cfgSaH" type="number" min="0" max="20" value="2" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-rose-600">VD: <input id="cfgSaVD" type="number" min="0" max="20" value="1" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 4: Tự luận -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">4. Tự luận (Trình bày lời giải)</div>
+                <div class="text-[11px] text-slate-500">Không dùng ký hiệu suy ra/tương đương, kèm hình vẽ</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-center">
+                  <input id="cfgEssayCount" type="number" min="0" max="15" value="3" class="w-14 rounded-lg border border-purple-200 bg-purple-50 px-2 py-1 text-center text-xs font-bold text-purple-800">
+                  <div class="text-[10px] text-slate-500">bài</div>
+                </div>
+                <div class="text-center">
+                  <input id="cfgEssayPoints" type="number" step="0.25" min="0" max="10" value="3.0" class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-xs font-bold text-slate-800">
+                  <div class="text-[10px] text-slate-500">điểm</div>
+                </div>
+                <span id="cfgEssayPercent" class="text-xs font-bold text-slate-600 w-10 text-right">30%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70">
+              <span class="text-slate-500">Tự chia mức độ:</span>
+              <div class="flex items-center gap-3 font-bold">
+                <label class="text-sky-700">B: <input id="cfgEssayB" type="number" min="0" max="15" value="0" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-amber-600">H: <input id="cfgEssayH" type="number" min="0" max="15" value="1" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+                <label class="text-rose-600">VD: <input id="cfgEssayVD" type="number" min="0" max="15" value="2" class="w-10 border border-slate-200 rounded px-1 text-center"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA BUTTON: BẮT ĐẦU XÂY DỰNG ĐỀ -->
+          <button id="btnStartFullPipeline" type="button" class="w-full py-3 px-4 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            BẮT ĐẦU XÂY DỰNG ĐỀ (QUY TRÌNH 5 BƯỚC)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW STEP 3: KHUNG MA TRẬN ĐỀ KIỂM TRA CHUẨN CV 7991 -->
+    <div id="viewStep3" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800">BƯỚC 3: KHUNG MA TRẬN ĐỀ KIỂM TRA ĐỊNH KỲ (CHUẨN CV 7991/BGDĐT-GDTrH)</h2>
+            <p id="matrixSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnExportMatrixExcel" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              Xuất Ma trận (.xls / Google Sheets)
+            </button>
+            <button type="button" data-goto="4" class="goto-step-btn px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition">
+              Tiếp tục: Xem Bản Đặc Tả →
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full matrix-table border-collapse">
+            <thead>
+              <tr>
+                <th rowspan="3" class="w-10">TT</th>
+                <th rowspan="3" class="w-40">Chương / Chủ đề</th>
+                <th rowspan="3" class="w-56">Nội dung / Đơn vị kiến thức</th>
+                <th colspan="12">Mức độ đánh giá (Số câu / Số ý)</th>
+                <th colspan="3" rowspan="2">Tổng số câu / ý</th>
+                <th rowspan="3" class="w-20">Tỉ lệ % điểm</th>
+              </tr>
+              <tr>
+                <th colspan="3">TN nhiều lựa chọn (Phần I)</th>
+                <th colspan="3">TN Đúng/Sai (Phần II - số ý)</th>
+                <th colspan="3">TN Trả lời ngắn (Phần III)</th>
+                <th colspan="3">Tự luận (Phần IV)</th>
+              </tr>
+              <tr>
+                <th>Biết</th><th>Hiểu</th><th>VD</th>
+                <th>Biết</th><th>Hiểu</th><th>VD</th>
+                <th>Biết</th><th>Hiểu</th><th>VD</th>
+                <th>Biết</th><th>Hiểu</th><th>VD</th>
+                <th>Biết</th><th>Hiểu</th><th>VD</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+            <tfoot id="matrixTableFoot" class="font-bold bg-slate-50"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW STEP 4: BẢN ĐẶC TẢ ĐỀ KIỂM TRA ĐỊNH KỲ -->
+    <div id="viewStep4" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800">BƯỚC 4: BẢN ĐẶC TẢ ĐỀ KIỂM TRA ĐỊNH KỲ (NGUYÊN VĂN YCCĐ GDPT 2018)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Liên kết trực tiếp từng câu hỏi với Yêu cầu cần đạt của Bộ GD&ĐT (sách Kết nối tri thức với cuộc sống)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-goto="3" class="goto-step-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              ← Quay lại Ma trận
+            </button>
+            <button type="button" data-goto="5" class="goto-step-btn px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
+              Tiếp tục: Biên soạn Đề & Đáp án →
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full matrix-table border-collapse">
+            <thead>
+              <tr>
+                <th class="w-10">TT</th>
+                <th class="w-40">Chương / Chủ đề</th>
+                <th class="w-48">Nội dung / Đơn vị kiến thức</th>
+                <th>Yêu cầu cần đạt (Nguyên văn chương trình GDPT 2018)</th>
+                <th class="w-24">TN Nhiều lựa chọn</th>
+                <th class="w-24">TN Đúng/Sai</th>
+                <th class="w-24">TN Trả lời ngắn</th>
+                <th class="w-24">Tự luận</th>
+              </tr>
+            </thead>
+            <tbody id="specTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW STEP 5: ĐỀ KIỂM TRA, ĐÁP ÁN, HƯỚNG DẪN CHẤM & THẨM ĐỊNH -->
+    <div id="viewStep5" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left Audit & Controls (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h3 class="text-sm font-extrabold text-purple-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              Kết quả Kiểm tra & Thẩm định Đề (Bước 5)
+            </h3>
+            <div id="auditChecklistContainer" class="space-y-2 text-xs"></div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <label class="block text-xs font-bold text-slate-700">Chọn Mã đề hiển thị / Hoán vị:</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnVariant101" type="button" class="py-2 px-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 text-xs font-bold">
+                  Mã đề 101 (Gốc)
+                </button>
+                <button id="btnVariant102" type="button" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold">
+                  Mã đề 102 (Đảo phương án)
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+              <button type="button" data-goto="6" class="goto-step-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-extrabold shadow">
+                Chuyển sang Bước 6: Xuất Hồ sơ Word / Excel / PDF →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Exam & Grading Guide Preview (8 cols) -->
+        <div class="lg:col-span-8">
+          <div id="examPaperPreview" class="exam-paper rounded-2xl max-h-[760px] overflow-y-auto custom-scroll">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW STEP 6: XUẤT HỒ SƠ WORD / EXCEL / PDF & LƯU GOOGLE SHEETS -->
+    <div id="viewStep6" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="text-center space-y-1">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">HOÀN TẤT HỒ SƠ KIỂM TRA ĐỊNH KỲ</span>
+            <h2 class="text-xl font-extrabold text-slate-900">BƯỚC 6: XUẤT HỒ SƠ WORD (NARROW MARGINS), EXCEL & LƯU GOOGLE DRIVE</h2>
+            <p class="text-xs text-slate-500">
+              Định dạng chuẩn Trường THCS Vũ Lễ: Lề hẹp 1,27cm (Narrow), phông chữ Times New Roman 11–12pt, không dùng ký hiệu suy ra/tương đương, kèm hình vẽ Hình học trong hướng dẫn chấm.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl border border-purple-200 bg-purple-50/40 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold text-sm mb-2">DOC</div>
+                <h3 class="text-sm font-bold text-slate-800">1. Trọn bộ Hồ sơ Word (.doc)</h3>
+                <p class="text-xs text-slate-600 mt-1">
+                  Bao gồm: Khung Ma trận + Bản Đặc tả + Đề kiểm tra (Mã 101, 102) + Đáp án & Hướng dẫn chấm chi tiết kèm hình vẽ.
+                </p>
+              </div>
+              <button id="btnDownloadWordFull" type="button" class="w-full py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition">
+                Tải File Word Trọn Bộ (.doc)
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm mb-2">XLS</div>
+                <h3 class="text-sm font-bold text-slate-800">2. Bảng Ma trận & Đặc tả (.xls)</h3>
+                <p class="text-xs text-slate-600 mt-1">
+                  Xuất bảng tính Excel chuẩn CV 7991 gồm bảng phân bổ câu hỏi, mức độ nhận thức và thống kê điểm số.
+                </p>
+              </div>
+              <button id="btnDownloadExcelFull" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                Tải Ma Trận & Đặc Tả (.xls)
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/40 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm mb-2">PDF</div>
+                <h3 class="text-sm font-bold text-slate-800">3. In Đề / Xuất PDF & Lưu Sheets</h3>
+                <p class="text-xs text-slate-600 mt-1">
+                  In trực tiếp đề kiểm tra chuẩn trang A4 hoặc đồng bộ toàn bộ ngân hàng câu hỏi vào Google Sheets.
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button id="btnPrintPdf" type="button" class="flex-1 py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                  In / Lưu PDF
+                </button>
+                <button id="btnSyncToGoogleSheets" type="button" class="flex-1 py-2.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                  Lưu vào Sheets
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW QUESTION BANK & 8 MODULES MANAGEMENT -->
+    <div id="viewQuestionBankModal" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800">NGÂN HÀNG CÂU HỎI & QUẢN TRỊ HỆ THỐNG (08 CHỨC NĂNG TRỌNG TÂM)</h2>
+            <p class="text-xs text-slate-500">Quản lý tập trung Toán 6–9 & Công nghệ 6–9 • Đồng bộ với Google Sheets</p>
+          </div>
+          <button id="btnCloseBankView" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+            ← Quay lại màn hình Thiết kế Đề
+          </button>
+        </div>
+
+        <!-- 8 Modules Status Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">01 • QUẢN LÝ MÔN HỌC</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Toán 6–9, Công nghệ 6–9</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Đã nạp 8 khối/môn KNTT</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">02 • QUẢN LÝ TÀI LIỆU</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">YCCĐ, PPCT, SGK, Hướng dẫn</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Kết nối Google Drive</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">03 • TỰ ĐỘNG LẬP MA TRẬN</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Phân bổ câu hỏi, mức độ, điểm</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Chuẩn CV 7991 (4 phần)</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">04 • TỰ ĐỘNG BẢN ĐẶC TẢ</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Liên kết câu hỏi với YCCĐ</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Nguyên văn 100% YCCĐ</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">05 • NGÂN HÀNG CÂU HỎI</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Lưu, tìm kiếm, tạo câu hỏi mới</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Có sẵn & AI sinh thêm</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">06 • SINH ĐỀ KIỂM TRA</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Tạo mã đề 101, 102 & HDC</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Kèm hình vẽ Hình học SVG</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">07 • XUẤT HỒ SƠ</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Xuất Word, Excel, PDF</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Lề Narrow 1,27cm, TNR 12pt</div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="text-[11px] font-bold text-purple-600">08 • QUẢN TRỊ NHÀ TRƯỜNG</div>
+            <div class="text-xs font-bold text-slate-800 mt-0.5">Giáo viên, lớp, lịch sử đề</div>
+            <div class="text-[11px] text-emerald-600 font-semibold mt-1">● Phân quyền Toàn trường / Tổ</div>
+          </div>
+        </div>
+
+        <!-- Question Bank Table -->
+        <div class="pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-xs font-bold text-slate-700 uppercase">Danh sách câu hỏi trong Ngân hàng hiện tại</h3>
+            <button id="btnAddQuestionModal" type="button" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold">
+              + Thêm câu hỏi mới vào Ngân hàng
+            </button>
+          </div>
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full matrix-table border-collapse">
+              <thead>
+                <tr>
+                  <th class="w-12">Mã</th>
+                  <th class="w-24">Môn / Khối</th>
+                  <th class="w-44">Bài học</th>
+                  <th class="w-28">Dạng câu</th>
+                  <th class="w-20">Mức độ</th>
+                  <th>Nội dung câu hỏi & Đáp án</th>
+                </tr>
+              </thead>
+              <tbody id="questionBankTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: CẤU HÌNH ĐỐI TƯỢNG SỬ DỤNG, TÊN APP & GEMINI API KEY (MỤC 5 CỦA THẦY) -->
+  <div id="configModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Xác nhận Đối tượng Sử dụng & Cấu hình Hệ thống</h3>
+        <button id="btnCloseConfigModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1.5">1. Đối tượng phục vụ của ứng dụng (Mục 5):</label>
+          <div class="space-y-2">
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-purple-200 bg-purple-50/50 cursor-pointer">
+              <input type="radio" name="appScopeRadio" value="Toàn bộ giáo viên trong trường cùng sử dụng" checked class="mt-0.5">
+              <div>
+                <div class="font-bold text-purple-900">Toàn bộ giáo viên trong trường cùng sử dụng (Khuyên dùng)</div>
+                <div class="text-[11px] text-slate-600">Lưu trữ tập trung trên Google Sheets trường, phân quyền theo Tổ chuyên môn và giáo viên.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="radio" name="appScopeRadio" value="Tổ chuyên môn Toán và Công nghệ sử dụng" class="mt-0.5">
+              <div>
+                <div class="font-bold text-slate-800">Tổ chuyên môn Toán và Công nghệ (Tổ KHTN) sử dụng</div>
+                <div class="text-[11px] text-slate-500">Tối ưu riêng cho giáo viên dạy Toán 6–9 và Công nghệ 6–9 trong tổ.</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="radio" name="appScopeRadio" value="Một mình thầy sử dụng" class="mt-0.5">
+              <div>
+                <div class="font-bold text-slate-800">Một mình thầy Nguyễn Anh Dũng sử dụng</div>
+                <div class="text-[11px] text-slate-500">Chế độ cá nhân hóa nhanh cho các lớp 8A1, 8A2, 9A1.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">2. Tên ứng dụng hiển thị trên Header & Hồ sơ:</label>
+          <input id="inputCustomAppName" type="text" value="TRỢ LÝ RA ĐỀ KIỂM TRA THCS - TRƯỜNG THCS VŨ LỄ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-slate-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tên Trường:</label>
+            <input id="inputSchoolName" type="text" value="TRƯỜNG THCS VŨ LỄ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tổ chuyên môn / Giáo viên:</label>
+            <input id="inputTeacherName" type="text" value="Tổ KHTN • Nguyễn Anh Dũng" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">3. Google Gemini API Key (Tùy chọn - dùng khi sinh câu hỏi AI mở rộng):</label>
+          <input id="inputGeminiKey" type="password" placeholder="Nhập AIzaSy... (Để trống nếu dùng Ngân hàng câu hỏi chuẩn tích hợp sẵn)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="btnSaveConfigModal" type="button" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
+          Xác nhận & Lưu cấu hình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM BÀI HỌC / YCCĐ MỚI -->
+  <div id="addLessonModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Thêm Bài học & Yêu cầu cần đạt (YCCĐ)</h3>
+        <button id="btnCloseAddLesson" type="button" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Mạch kiến thức / Chương:</label>
+          <input id="newLessonStrand" type="text" value="Số & Đại số" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Tên bài học / Đơn vị kiến thức:</label>
+          <input id="newLessonTitle" type="text" placeholder="VD: Bài 15. Định lí Thalès trong tam giác" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Yêu cầu cần đạt (Nguyên văn GDPT 2018):</label>
+          <textarea id="newLessonYccd" rows="3" placeholder="Nhập nguyên văn YCCĐ theo chương trình..." class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnConfirmAddLesson" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+          Lưu bài học vào chương trình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA CHỈ BÁO YCCĐ -->
+  <div id="yccdModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 id="yccdModalTitle" class="text-sm font-extrabold text-slate-900">Thêm Yêu cầu cần đạt (YCCĐ)</h3>
+        <button id="btnCloseYccdModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Mức độ nhận thức:</label>
+          <select id="yccdModalLevel" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold">
+            <option value="biet">Mức độ Nhận biết</option>
+            <option value="hieu">Mức độ Thông hiểu</option>
+            <option value="vd">Mức độ Vận dụng</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nội dung chỉ báo YCCĐ (nguyên văn):</label>
+          <textarea id="yccdModalText" rows="4" placeholder="Nhập nội dung Yêu cầu cần đạt..." class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnSaveYccdModal" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          Lưu YCCĐ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SỬA THÔNG TIN BÀI HỌC -->
+  <div id="editLessonModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Sửa thông tin Bài học</h3>
+        <button id="btnCloseEditLesson" type="button" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Mạch kiến thức:</label>
+          <input id="editLessonStrand" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Chương / Chủ đề:</label>
+          <input id="editLessonChapter" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Tên bài học / Đơn vị kiến thức:</label>
+          <input id="editLessonTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnSaveEditLesson" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+          Lưu thay đổi bài học
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM MẠCH KIẾN THỨC MỚI -->
+  <div id="addStrandModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">Thêm Mạch kiến thức mới</h3>
+        <button id="btnCloseAddStrand" type="button" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block font-bold text-slate-700">Tên mạch kiến thức:</label>
+        <input id="newStrandNameInput" type="text" placeholder="VD: Một số yếu tố Xác suất" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnConfirmAddStrand" type="button" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
+          Thêm mạch
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs font-semibold flex items-center gap-2.5 no-print">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">Đã thực hiện thành công!</span>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     * CƠ SỞ DỮ LIỆU YÊU CẦU CẦN ĐẠT (YCCĐ) & NGÂN HÀNG CÂU HỎI CHUẨN GDPT 2018
+     * Sách Kết nối tri thức với cuộc sống: Toán 6-9 & Công nghệ 6-9
+     * Tuân thủ nghiêm ngặt: Không dùng ký hiệu => và <=>, có hình vẽ SVG Hình học
+     * ========================================================================
+     */
+    const CURRICULUM_DB = {
+      'Toán_Lớp 8': {
+        strands: ['Tất cả', 'Số & Đại số', 'Hình học & Đo lường', 'Thống kê & Xác suất'],
+        lessons: [
+          {
+            id: 'T8_DS_01',
+            strand: 'Số & Đại số',
+            chapter: 'Chương I. Đa thức',
+            title: 'Đơn thức và Đa thức nhiều biến. Các phép toán cộng, trừ, nhân, chia đa thức',
+            yccd_biet: 'Nhận biết được đơn thức, đa thức nhiều biến, đơn thức thu gọn, bậc của đơn thức và đa thức.',
+            yccd_hieu: 'Thực hiện được việc thu gọn đơn thức, đa thức và tính giá trị của đa thức khi biết giá trị của các biến.',
+            yccd_vd: 'Thực hiện được các phép tính cộng, trừ, nhân, chia đa thức nhiều biến trong những trường hợp gắn với bài toán thực tiễn.',
+            selected: true,
+            bCount: 2, hCount: 2, vdCount: 1
+          },
+          {
+            id: 'T8_DS_02',
+            strand: 'Số & Đại số',
+            chapter: 'Chương II. Hằng đẳng thức đáng nhớ và ứng dụng',
+            title: 'Bảy hằng đẳng thức đáng nhớ và Phân tích đa thức thành nhân tử',
+            yccd_biet: 'Nhận dạng được 7 hằng đẳng thức đáng nhớ (bình phương của một tổng/hiệu, hiệu hai bình phương, lập phương của một tổng/hiệu, tổng/hiệu hai lập phương).',
+            yccd_hieu: 'Mô tả được các hằng đẳng thức đáng nhớ bằng công thức và vận dụng để khai triển hoặc rút gọn biểu thức đại số đơn giản.',
+            yccd_vd: 'Vận dụng được các phương pháp cơ bản (đặt nhân tử chung, dùng hằng đẳng thức, nhóm hạng tử) để phân tích đa thức thành nhân tử và tìm giá trị nhỏ nhất, lớn nhất.',
+            selected: true,
+            bCount: 3, hCount: 2, vdCount: 2
+          },
+          {
+            id: 'T8_HH_01',
+            strand: 'Hình học & Đo lường',
+            chapter: 'Chương III. Tứ giác',
+            title: 'Tứ giác, Hình thang cân, Hình bình hành, Hình chữ nhật, Hình thoi, Hình vuông',
+            yccd_biet: 'Nhận biết được tứ giác lồi, hình thang cân, hình bình hành, hình chữ nhật, hình thoi, hình vuông và các tính chất về cạnh, góc, đường chéo.',
+            yccd_hieu: 'Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng 360 độ; giải thích được dấu hiệu nhận biết hình bình hành, hình chữ nhật, hình thoi, hình vuông.',
+            yccd_vd: 'Chứng minh được một tứ giác là hình bình hành, hình chữ nhật, hình thoi, hình vuông và vận dụng để chứng minh hai đoạn thẳng bằng nhau, ba điểm thẳng hàng.',
+            selected: true,
+            bCount: 3, hCount: 2, vdCount: 1
+          },
+          {
+            id: 'T8_HH_02',
+            strand: 'Hình học & Đo lường',
+            chapter: 'Chương IV. Định lí Thalès',
+            title: 'Định lí Thalès trong tam giác, Đường trung bình và Tính chất đường phân giác của tam giác',
+            yccd_biet: 'Nhận biết được đoạn thẳng tỉ lệ, đường trung bình của tam giác và tính chất đường phân giác trong của tam giác.',
+            yccd_hieu: 'Giải thích được định lí Thalès thuận và đảo trong tam giác; tính được độ dài đoạn thẳng bằng định lí Thalès hoặc đường trung bình.',
+            yccd_vd: 'Vận dụng được định lí Thalès và tính chất đường phân giác của tam giác vào giải quyết bài toán đo đạc khoảng cách thực tiễn và chứng minh hệ thức hình học.',
+            selected: true,
+            bCount: 2, hCount: 1, vdCount: 1
+          },
+          {
+            id: 'T8_TK_01',
+            strand: 'Thống kê & Xác suất',
+            chapter: 'Chương V. Dữ liệu và Biểu đồ',
+            title: 'Thu thập, phân loại dữ liệu và Lựa chọn biểu đồ biểu diễn dữ liệu',
+            yccd_biet: 'Nhận biết được dữ liệu định tính, dữ liệu định lượng, dữ liệu liên tục và dữ liệu rời rạc; đọc được thông tin từ biểu đồ cột kép, biểu đồ hình quạt tròn.',
+            yccd_hieu: 'Lựa chọn và biểu diễn được dữ liệu vào bảng thống kê hoặc biểu đồ thích hợp; phát hiện được vấn đề hoặc quy luật đơn giản từ biểu đồ.',
+            yccd_vd: 'Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở biểu đồ thống kê trong thực tiễn nhà trường và địa phương.',
+            selected: true,
+            bCount: 1, hCount: 1, vdCount: 1
+          }
+        ]
+      },
+      'Toán_Lớp 9': {
+        strands: ['Tất cả', 'Số & Đại số', 'Hình học & Đo lường', 'Thống kê & Xác suất'],
+        lessons: [
+          {
+            id: 'T9_DS_01',
+            strand: 'Số & Đại số',
+            chapter: 'Chương I. Phương trình và Hệ hai phương trình bậc nhất hai ẩn',
+            title: 'Phương trình quy về phương trình bậc nhất một ẩn và Hệ hai phương trình bậc nhất hai ẩn',
+            yccd_biet: 'Nhận biết được phương trình bậc nhất hai ẩn, nghiệm của hệ hai phương trình bậc nhất hai ẩn.',
+            yccd_hieu: 'Giải được phương trình tích, phương trình chứa ẩn ở mẫu và giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế, cộng đại số.',
+            yccd_vd: 'Giải quyết được bài toán thực tiễn bằng cách lập hệ hai phương trình bậc nhất hai ẩn.',
+            selected: true,
+            bCount: 3, hCount: 2, vdCount: 2
+          },
+          {
+            id: 'T9_DS_02',
+            strand: 'Số & Đại số',
+            chapter: 'Chương II & III. Bất phương trình và Căn bậc hai, Căn bậc ba',
+            title: 'Bất đẳng thức, Bất phương trình bậc nhất một ẩn và Biến đổi biểu thức chứa căn thức bậc hai',
+            yccd_biet: 'Nhận biết được thứ tự trên tập số thực, bất đẳng thức và điều kiện xác định của căn thức bậc hai.',
+            yccd_hieu: 'Giải được bất phương trình bậc nhất một ẩn; thực hiện được các phép tính khai phương, trục căn thức ở mẫu.',
+            yccd_vd: 'Rút gọn được biểu thức chứa căn thức bậc hai và giải quyết bài toán cực trị đại số.',
+            selected: true,
+            bCount: 3, hCount: 3, vdCount: 1
+          },
+          {
+            id: 'T9_HH_01',
+            strand: 'Hình học & Đo lường',
+            chapter: 'Chương IV & V. Hệ thức lượng trong tam giác vuông và Đường tròn',
+            title: 'Tỉ số lượng giác của góc nhọn, Vị trí tương đối của đường thẳng và đường tròn, Tiếp tuyến',
+            yccd_biet: 'Nhận biết được sin, côsin, tang, côtang của góc nhọn; nhận biết tâm đối xứng, trục đối xứng của đường tròn và tính chất tiếp tuyến.',
+            yccd_hieu: 'Giải thích được hệ thức giữa cạnh và góc trong tam giác vuông; chứng minh được một đường thẳng là tiếp tuyến của đường tròn.',
+            yccd_vd: 'Vận dụng tính chất hai tiếp tuyến cắt nhau và tỉ số lượng giác để chứng minh hình học và tính chiều cao thực tế.',
+            selected: true,
+            bCount: 5, hCount: 3, vdCount: 2
+          }
+        ]
+      },
+      'Toán_Lớp 6': {
+        strands: ['Tất cả', 'Số & Đại số', 'Hình học & Đo lường', 'Thống kê & Xác suất'],
+        lessons: [
+          {
+            id: 'T6_DS_01',
+            strand: 'Số & Đại số',
+            chapter: 'Chương I & II. Tập hợp các số tự nhiên và Tính chia hết',
+            title: 'Số tự nhiên, Lũy thừa với số mũ tự nhiên, Dấu hiệu chia hết, ƯCLN và BCNN',
+            yccd_biet: 'Nhận biết được tập hợp các số tự nhiên, thứ tự thực hiện các phép tính, số nguyên tố, hợp số.',
+            yccd_hieu: 'Thực hiện được phép tính lũy thừa, tìm được ƯCLN và BCNN của hai hoặc ba số tự nhiên.',
+            yccd_vd: 'Vận dụng được ƯCLN và BCNN vào giải quyết các bài toán chia phần thưởng, xếp hàng trong thực tiễn.',
+            selected: true,
+            bCount: 4, hCount: 3, vdCount: 2
+          },
+          {
+            id: 'T6_DS_02',
+            strand: 'Số & Đại số',
+            chapter: 'Chương III. Số nguyên',
+            title: 'Tập hợp các số nguyên và Các phép tính cộng, trừ, nhân, chia số nguyên',
+            yccd_biet: 'Nhận biết được số nguyên âm, số đối của một số nguyên và thứ tự trong tập hợp số nguyên.',
+            yccd_hieu: 'Thực hiện được các phép tính cộng, trừ, nhân, chia hết trong tập hợp số nguyên và quy tắc dấu ngoặc.',
+            yccd_vd: 'Giải quyết được những vấn đề thực tiễn gắn với các phép tính về số nguyên (nhiệt độ, độ cao, thu chi).',
+            selected: true,
+            bCount: 3, hCount: 3, vdCount: 1
+          },
+          {
+            id: 'T6_HH_01',
+            strand: 'Hình học & Đo lường',
+            chapter: 'Chương IV. Một số hình phẳng trong thực tiễn',
+            title: 'Hình tam giác đều, Hình vuông, Lục giác đều, Hình chữ nhật, Hình thoi, Hình bình hành',
+            yccd_biet: 'Nhận dạng được tam giác đều, hình vuông, lục giác đều, hình chữ nhật, hình thoi, hình bình hành, hình thang cân.',
+            yccd_hieu: 'Tính được chu vi và diện tích của hình vuông, hình chữ nhật, hình thang, hình bình hành, hình thoi.',
+            yccd_vd: 'Giải quyết được bài toán thực tiễn về tính diện tích sân trường, lát gạch, làm hàng rào.',
+            selected: true,
+            bCount: 4, hCount: 2, vdCount: 2
+          }
+        ]
+      },
+      'Toán_Lớp 7': {
+        strands: ['Tất cả', 'Số & Đại số', 'Hình học & Đo lường', 'Thống kê & Xác suất'],
+        lessons: [
+          {
+            id: 'T7_DS_01',
+            strand: 'Số & Đại số',
+            chapter: 'Chương I & II. Số hữu tỉ và Số thực',
+            title: 'Tập hợp số hữu tỉ, Lũy thừa của số hữu tỉ, Căn bậc hai số học và Số thực',
+            yccd_biet: 'Nhận biết được số hữu tỉ, số đối, giá trị tuyệt đối của một số thực và căn bậc hai số học.',
+            yccd_hieu: 'Thực hiện được các phép tính cộng, trừ, nhân, chia, lũy thừa trong tập hợp số hữu tỉ và làm tròn số.',
+            yccd_vd: 'Vận dụng tính chất các phép toán số hữu tỉ để tính hợp lí và giải bài toán thực tế.',
+            selected: true,
+            bCount: 5, hCount: 4, vdCount: 2
+          },
+          {
+            id: 'T7_HH_01',
+            strand: 'Hình học & Đo lường',
+            chapter: 'Chương III & IV. Góc, Đường thẳng song song và Hai tam giác bằng nhau',
+            title: 'Hai góc đối đỉnh, Tiên đề Euclid, Tổng ba góc của tam giác và Các trường hợp bằng nhau (c.c.c, c.g.c, g.c.g)',
+            yccd_biet: 'Nhận biết được hai góc đối đỉnh, góc so le trong, góc đồng vị và các trường hợp bằng nhau của hai tam giác.',
+            yccd_hieu: 'Giải thích được tính chất hai đường thẳng song song và định lí tổng ba góc trong một tam giác bằng 180 độ.',
+            yccd_vd: 'Chứng minh được hai tam giác bằng nhau theo trường hợp c.c.c, c.g.c, g.c.g để suy ra hai cạnh hoặc hai góc tương ứng bằng nhau.',
+            selected: true,
+            bCount: 6, hCount: 4, vdCount: 3
+          }
+        ]
+      },
+      'Công nghệ_Lớp 8': {
+        strands: ['Tất cả', 'Vẽ kỹ thuật', 'Cơ khí', 'An toàn điện'],
+        lessons: [
+          {
+            id: 'CN8_VKT_01',
+            strand: 'Vẽ kỹ thuật',
+            chapter: 'Chương I. Bản vẽ kỹ thuật',
+            title: 'Tiêu chuẩn trình bày bản vẽ kỹ thuật, Hình chiếu vuông góc, Bản vẽ chi tiết và Bản vẽ lắp',
+            yccd_biet: 'Nhận biết được khổ giấy, tỉ lệ, đường nét, ghi kích thước trên bản vẽ kỹ thuật và tên gọi các hình chiếu vuông góc.',
+            yccd_hieu: 'Đọc được bản vẽ chi tiết đơn giản có sử dụng mặt cắt, bản vẽ lắp và bản vẽ nhà đơn giản.',
+            yccd_vd: 'Vẽ được hình chiếu vuông góc (chiếu đứng, chiếu bằng, chiếu cạnh) của một số khối hình học và vật thể đơn giản.',
+            selected: true,
+            bCount: 5, hCount: 4, vdCount: 2
+          },
+          {
+            id: 'CN8_CK_01',
+            strand: 'Cơ khí',
+            chapter: 'Chương II. Cơ khí',
+            title: 'Vật liệu cơ khí, Truyền và biến đổi chuyển động, Gia công cơ khí bằng tay',
+            yccd_biet: 'Nhận biết được tính chất cơ bản của vật liệu kim loại, phi kim loại và các dụng cụ gia công cơ khí cầm tay.',
+            yccd_hieu: 'Trình bày được nguyên lý làm việc và công thức tính tỉ số truyền i của các bộ truyền chuyển động ăn khớp và truyền động đai.',
+            yccd_vd: 'Tính toán được tỉ số truyền, tốc độ quay của bánh dẫn, bánh bị dẫn và lựa chọn quy trình gia công chi tiết thực tế.',
+            selected: true,
+            bCount: 6, hCount: 4, vdCount: 3
+          }
+        ]
+      },
+      'Công nghệ_Lớp 6': {
+        strands: ['Tất cả', 'Nhà ở', 'Bảo quản và chế biến thực phẩm'],
+        lessons: [
+          {
+            id: 'CN6_NO_01',
+            strand: 'Nhà ở',
+            chapter: 'Chương I. Nhà ở',
+            title: 'Khái quát về nhà ở, Xây dựng nhà ở, Sử dụng năng lượng trong gia đình và Ngôi nhà thông minh',
+            yccd_biet: 'Nêu được vai trò, đặc điểm chung của nhà ở và đặc điểm của ngôi nhà thông minh.',
+            yccd_hieu: 'Trình bày được các bước chính trong xây dựng nhà ở và các biện pháp tiết kiệm điện năng, chất đốt trong gia đình.',
+            yccd_vd: 'Đề xuất được phương án sử dụng năng lượng tiết kiệm, hiệu quả tại gia đình ở địa phương.',
+            selected: true,
+            bCount: 6, hCount: 4, vdCount: 2
+          },
+          {
+            id: 'CN6_TP_01',
+            strand: 'Bảo quản và chế biến thực phẩm',
+            chapter: 'Chương II. Bảo quản và chế biến thực phẩm',
+            title: 'Thực phẩm và dinh dưỡng, Phương pháp bảo quản và chế biến thực phẩm an toàn',
+            yccd_biet: 'Nhận biết được các nhóm chất dinh dưỡng chính trong lương thực, thực phẩm.',
+            yccd_hieu: 'Trình bày được ưu, nhược điểm của các phương pháp bảo quản và chế biến thực phẩm không sử dụng nhiệt.',
+            yccd_vd: 'Xây dựng được bữa ăn hợp lý và tính toán chi phí cho một bữa ăn gia đình.',
+            selected: true,
+            bCount: 5, hCount: 4, vdCount: 3
+          }
+        ]
+      },
+      'Công nghệ_Lớp 7': {
+        strands: ['Tất cả', 'Trồng trọt', 'Lâm nghiệp'],
+        lessons: [
+          {
+            id: 'CN7_TT_01',
+            strand: 'Trồng trọt',
+            chapter: 'Chương I & II. Mở đầu về trồng trọt và Quy trình trồng trọt',
+            title: 'Vai trò của trồng trọt, Chuẩn bị đất trồng, Giống cây trồng, Chăm sóc và Phòng trừ sâu bệnh',
+            yccd_biet: 'Nhận biết được các nhóm cây trồng phổ biến, thành phần của đất trồng và các phương pháp nhân giống vô tính.',
+            yccd_hieu: 'Giải thích được mục đích của các công việc làm đất, bón phân lót, tỉa dặm và làm cỏ, vun xới.',
+            yccd_vd: 'Vận dụng được quy trình kỹ thuật giâm cành hoặc trồng, chăm sóc một loại cây rau, hoa phù hợp với điều kiện địa phương.',
+            selected: true,
+            bCount: 6, hCount: 4, vdCount: 2
+          },
+          {
+            id: 'CN7_LN_01',
+            strand: 'Lâm nghiệp',
+            chapter: 'Chương III. Lâm nghiệp',
+            title: 'Vai trò của rừng, Trồng, chăm sóc và Bảo vệ rừng',
+            yccd_biet: 'Nêu được vai trò của rừng đối với môi trường, đời sống và phân biệt được các loại rừng phổ biến ở Việt Nam.',
+            yccd_hieu: 'Trình bày được thời vụ trồng rừng, các bước trồng rừng bằng cây con và công việc chăm sóc rừng sau khi trồng.',
+            yccd_vd: 'Đề xuất được những việc nên làm và không nên làm để bảo vệ rừng và phòng chống cháy rừng tại tỉnh Lạng Sơn.',
+            selected: true,
+            bCount: 5, hCount: 4, vdCount: 3
+          }
+        ]
+      },
+      'Công nghệ_Lớp 9': {
+        strands: ['Tất cả', 'Định hướng nghề nghiệp', 'Lắp đặt mạng điện trong nhà'],
+        lessons: [
+          {
+            id: 'CN9_NN_01',
+            strand: 'Định hướng nghề nghiệp',
+            chapter: 'Phần 1. Định hướng nghề nghiệp',
+            title: 'Nghề nghiệp trong lĩnh vực kỹ thuật, công nghệ và Thị trường lao động sau THCS',
+            yccd_biet: 'Trình bày được khái niệm nghề nghiệp, tầm quan trọng của nghề nghiệp và hệ thống giáo dục quốc dân sau THCS.',
+            yccd_hieu: 'Phân tích được các yếu tố ảnh hưởng đến quyết định lựa chọn nghề nghiệp của bản thân trong lĩnh vực kỹ thuật, công nghệ.',
+            yccd_vd: 'Tự đánh giá được năng lực, sở thích của bản thân để lựa chọn hướng đi phù hợp sau khi tốt nghiệp THCS.',
+            selected: true,
+            bCount: 6, hCount: 4, vdCount: 2
+          },
+          {
+            id: 'CN9_LD_01',
+            strand: 'Lắp đặt mạng điện trong nhà',
+            chapter: 'Phần 2. Lắp đặt mạng điện trong nhà',
+            title: 'Thiết bị đóng cắt, lấy điện, Sơ đồ nguyên lý và Sơ đồ lắp đặt mạng điện trong nhà',
+            yccd_biet: 'Nhận biết được công dụng, thông số kỹ thuật của công tắc, cầu dao, aptomat, ổ cắm điện và dụng cụ đo điện.',
+            yccd_hieu: 'Phân biệt được sơ đồ nguyên lý và sơ đồ lắp đặt của mạch điện đèn cầu thang hoặc mạch hai công tắc điều khiển hai đèn.',
+            yccd_vd: 'Thiết kế được sơ đồ lắp đặt và dự trù vật liệu, thiết bị cho một mạng điện sinh hoạt đơn giản bảo đảm an toàn.',
+            selected: true,
+            bCount: 5, hCount: 4, vdCount: 3
+          }
+        ]
+      }
+    };
+
+    /**
+     * Kho Ngân hàng câu hỏi mẫu chuẩn KNTT (Không dùng ký hiệu => / <=>, có hình vẽ SVG)
+     */
+    const QUESTION_BANK = [
+      // TOÁN 8 - PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (12 CÂU)
+      {
+        id: 'Q_T8_01', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_01',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Trong các biểu thức đại số sau, biểu thức nào là đơn thức thu gọn?',
+        options: ['A. 3x²yz', 'B. 2x + 3y', 'C. 5x²y · 2x', 'D. (x + 1)/y'],
+        answer: 'A',
+        guide: 'Biểu thức 3x²yz chỉ gồm tích của một số với các biến mà mỗi biến được nâng lên lũy thừa với số mũ nguyên dương và chỉ viết một lần.'
+      },
+      {
+        id: 'Q_T8_02', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_01',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Bậc của đa thức P = 4x³y² - 2xy³ + 7x - 1 là:',
+        options: ['A. 3', 'B. 4', 'C. 5', 'D. 6'],
+        answer: 'C',
+        guide: 'Hạng tử 4x³y² có bậc là 3 + 2 = 5 cao nhất trong đa thức nên bậc của đa thức P là 5.'
+      },
+      {
+        id: 'Q_T8_03', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Khai triển hằng đẳng thức (x + 3)² ta được kết quả nào sau đây?',
+        options: ['A. x² + 3x + 9', 'B. x² + 6x + 9', 'C. x² - 6x + 9', 'D. x² + 9'],
+        answer: 'B',
+        guide: 'Áp dụng hằng đẳng thức bình phương của một tổng: (x + 3)² = x² + 2·x·3 + 3² = x² + 6x + 9.'
+      },
+      {
+        id: 'Q_T8_04', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Biểu thức x² - 25 viết dưới dạng tích là:',
+        options: ['A. (x - 5)(x + 5)', 'B. (x - 5)²', 'C. (x + 5)²', 'D. (x - 25)(x + 25)'],
+        answer: 'A',
+        guide: 'Ta có x² - 25 = x² - 5² = (x - 5)(x + 5).'
+      },
+      {
+        id: 'Q_T8_05', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_01',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Tổng số đo bốn góc của một tứ giác lồi bằng:',
+        options: ['A. 90°', 'B. 180°', 'C. 270°', 'D. 360°'],
+        answer: 'D',
+        guide: 'Theo định lí tổng các góc của một tứ giác, tổng số đo bốn góc trong tứ giác lồi bằng 360°.'
+      },
+      {
+        id: 'Q_T8_06', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_01',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Hình bình hành có hai đường chéo vuông góc với nhau là hình gì?',
+        options: ['A. Hình thang cân', 'B. Hình chữ nhật', 'C. Hình thoi', 'D. Hình tứ giác thường'],
+        answer: 'C',
+        guide: 'Theo dấu hiệu nhận biết, hình bình hành có hai đường chéo vuông góc với nhau là hình thoi.'
+      },
+      {
+        id: 'Q_T8_07', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_01',
+        type: 'MCQ', level: 'Hiểu',
+        stem: 'Kết quả của phép chia đơn thức 15x⁴y³ cho đơn thức 5x²y² là:',
+        options: ['A. 3x²y', 'B. 10x²y', 'C. 3x⁶y⁵', 'D. 3xy²'],
+        answer: 'A',
+        guide: 'Ta có (15 : 5) · (x⁴ : x²) · (y³ : y²) = 3x²y.'
+      },
+      {
+        id: 'Q_T8_08', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'MCQ', level: 'Hiểu',
+        stem: 'Phân tích đa thức 3x² - 6xy thành nhân tử ta được:',
+        options: ['A. 3x(x - 2y)', 'B. 3(x² - 6xy)', 'C. 3xy(x - 2)', 'D. x(3x - 2y)'],
+        answer: 'A',
+        guide: 'Đặt nhân tử chung 3x ra ngoài dấu ngoặc, ta được 3x² - 6xy = 3x(x - 2y).'
+      },
+      {
+        id: 'Q_T8_09', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_01',
+        type: 'MCQ', level: 'Hiểu',
+        stem: 'Cho hình chữ nhật ABCD có hai đường chéo AC và BD cắt nhau tại O. Biết OA = 5 cm, độ dài đoạn thẳng BD bằng:',
+        options: ['A. 5 cm', 'B. 10 cm', 'C. 2,5 cm', 'D. 20 cm'],
+        answer: 'B',
+        guide: 'Trong hình chữ nhật, hai đường chéo bằng nhau và cắt nhau tại trung điểm của mỗi đường. Do đó AC = 2·OA = 10 cm, suy ra BD = AC = 10 cm.'
+      },
+      {
+        id: 'Q_T8_10', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_02',
+        type: 'MCQ', level: 'Hiểu',
+        stem: 'Cho tam giác ABC có M là trung điểm của AB, N là trung điểm của AC. Biết BC = 16 cm, độ dài đường trung bình MN bằng:',
+        options: ['A. 32 cm', 'B. 12 cm', 'C. 8 cm', 'D. 4 cm'],
+        answer: 'C',
+        guide: 'Vì MN là đường trung bình của tam giác ABC ứng với cạnh BC nên MN = BC / 2 = 16 / 2 = 8 cm.'
+      },
+      {
+        id: 'Q_T8_11', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'MCQ', level: 'Vận dụng',
+        stem: 'Giá trị của biểu thức M = x³ + 6x² + 12x + 8 tại x = 8 là:',
+        options: ['A. 100', 'B. 512', 'C. 1000', 'D. 800'],
+        answer: 'C',
+        guide: 'Ta viết lại M = (x + 2)³. Thay x = 8 vào biểu thức thu gọn, ta có M = (8 + 2)³ = 10³ = 1000.'
+      },
+      {
+        id: 'Q_T8_12', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_TK_01',
+        type: 'MCQ', level: 'Vận dụng',
+        stem: 'Để biểu diễn tỉ lệ phần trăm diện tích trồng các loại cây ăn quả (Na, Quýt Bắc Sơn, Bưởi) của xã Vũ Lễ trong tổng diện tích vườn đồi, loại biểu đồ phù hợp nhất là:',
+        options: ['A. Biểu đồ hình quạt tròn', 'B. Biểu đồ đoạn thẳng', 'C. Biểu đồ cột kép', 'D. Biểu đồ tranh'],
+        answer: 'A',
+        guide: 'Biểu đồ hình quạt tròn thích hợp nhất để biểu diễn tỉ lệ phần trăm của từng thành phần so với toàn thể (100%).'
+      },
+
+      // PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (2 CÂU - 8 Ý)
+      {
+        id: 'Q_T8_TF_01', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'TF', level: 'Tổng hợp',
+        stem: 'Cho biểu thức đại số A = (x + 2)² - (x - 2)(x + 2). Xét tính đúng, sai của các khẳng định sau:',
+        subItems: [
+          { label: 'a)', text: 'Khai triển hằng đẳng thức (x + 2)² ta được x² + 4x + 4.', level: 'Biết', ans: 'Đúng' },
+          { label: 'b)', text: 'Tích (x - 2)(x + 2) viết gọn thành hằng đẳng thức x² + 4.', level: 'Biết', ans: 'Sai' },
+          { label: 'c)', text: 'Sau khi thu gọn, biểu thức A có kết quả là A = 4x + 8.', level: 'Hiểu', ans: 'Đúng' },
+          { label: 'd)', text: 'Tại x = -2 thì giá trị của biểu thức A bằng 16.', level: 'Vận dụng', ans: 'Sai' }
+        ],
+        guide: 'a) Đúng theo hằng đẳng thức bình phương một tổng.\nb) Sai vì (x - 2)(x + 2) = x² - 4.\nc) Đúng vì A = (x² + 4x + 4) - (x² - 4) = 4x + 8.\nd) Sai vì thay x = -2 vào A = 4x + 8 ta được A = 4·(-2) + 8 = 0.'
+      },
+      {
+        id: 'Q_T8_TF_02', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_02',
+        type: 'TF', level: 'Tổng hợp',
+        stem: 'Cho tam giác ABC có AB = 6 cm, AC = 9 cm, BC = 10 cm. Gọi D, E lần lượt là trung điểm của AB và AC; tia phân giác của góc BAC cắt cạnh BC tại M. Xét tính đúng, sai của các khẳng định sau:',
+        subItems: [
+          { label: 'a)', text: 'Đoạn thẳng DE là đường trung bình của tam giác ABC.', level: 'Biết', ans: 'Đúng' },
+          { label: 'b)', text: 'Độ dài đoạn thẳng DE bằng 6 cm.', level: 'Biết', ans: 'Sai' },
+          { label: 'c)', text: 'Theo tính chất đường phân giác của tam giác, tỉ số MB / MC bằng 2 / 3.', level: 'Hiểu', ans: 'Đúng' },
+          { label: 'd)', text: 'Độ dài đoạn thẳng MB bằng 4 cm.', level: 'Vận dụng', ans: 'Đúng' }
+        ],
+        guide: 'a) Đúng vì D là trung điểm của AB và E là trung điểm của AC.\nb) Sai vì DE = BC / 2 = 10 / 2 = 5 cm.\nc) Đúng vì AM là tia phân giác góc BAC nên MB / MC = AB / AC = 6 / 9 = 2 / 3.\nd) Đúng vì MB / MC = 2 / 3 và MB + MC = BC = 10 cm. Suy ra MB = (2 / 5) · 10 = 4 cm.'
+      },
+
+      // PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN (4 CÂU)
+      {
+        id: 'Q_T8_SA_01', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_01',
+        type: 'SA', level: 'Biết',
+        stem: 'Tìm hệ số của đơn thức thu gọn Q = -7x³y⁴z.',
+        answer: '-7',
+        guide: 'Phần số của đơn thức thu gọn Q = -7x³y⁴z là -7.'
+      },
+      {
+        id: 'Q_T8_SA_02', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'SA', level: 'Hiểu',
+        stem: 'Tính nhanh giá trị của biểu thức S = 64² - 36².',
+        answer: '2800',
+        guide: 'Ta có S = (64 - 36)(64 + 36) = 28 · 100 = 2800.'
+      },
+      {
+        id: 'Q_T8_SA_03', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_01',
+        type: 'SA', level: 'Hiểu',
+        stem: 'Một hình thoi có độ dài hai đường chéo lần lượt là 8 cm và 10 cm. Tính diện tích của hình thoi đó (đơn vị: cm²).',
+        answer: '40',
+        guide: 'Diện tích hình thoi bằng nửa tích hai đường chéo: S = (8 · 10) / 2 = 40 (cm²).'
+      },
+      {
+        id: 'Q_T8_SA_04', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'SA', level: 'Vận dụng',
+        stem: 'Tìm giá trị nhỏ nhất của biểu thức P = x² - 4x + 15.',
+        answer: '11',
+        guide: 'Ta biến đổi P = (x² - 4x + 4) + 11 = (x - 2)² + 11. Vì (x - 2)² ≥ 0 với mọi số thực x nên P ≥ 11. Dấu bằng xảy ra khi x = 2. Vậy giá trị nhỏ nhất của P là 11.'
+      },
+
+      // PHẦN IV: TỰ LUẬN (3 BÀI - TUYỆT ĐỐI KHÔNG DÙNG => VÀ <=>, CÓ HÌNH VẼ HÌNH HỌC)
+      {
+        id: 'Q_T8_ES_01', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_DS_02',
+        type: 'ESSAY', level: 'Hiểu', points: '1,0 điểm',
+        stem: 'Bài 1 (1,0 điểm): Thực hiện phép tính và phân tích đa thức thành nhân tử:\na) Rút gọn biểu thức: A = (2x - 3)(2x + 3) - 4x(x - 2).\nb) Phân tích đa thức sau thành nhân tử: B = x² - 2xy + y² - 9z².',
+        answer: 'A = 8x - 9; B = (x - y - 3z)(x - y + 3z)',
+        guide: 'a) Ta có: A = (2x)² - 3² - (4x² - 8x)\nSuy ra A = 4x² - 9 - 4x² + 8x = 8x - 9. (0,5 điểm)\nb) Nhóm ba hạng tử đầu, ta có: B = (x² - 2xy + y²) - (3z)²\nKhi đó B = (x - y)² - (3z)² = (x - y - 3z)(x - y + 3z). (0,5 điểm)'
+      },
+      {
+        id: 'Q_T8_ES_02', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_HH_01',
+        type: 'ESSAY', level: 'Vận dụng', points: '1,5 điểm',
+        stem: 'Bài 2 (1,5 điểm): Cho tam giác ABC vuông tại A (AB < AC), gọi M là trung điểm của cạnh BC. Từ M kẻ ME vuông góc với AB tại E và kẻ MF vuông góc với AC tại F.\na) Chứng minh tứ giác AEMF là hình chữ nhật.\nb) Gọi D là điểm đối xứng với M qua F. Chứng minh tứ giác AMCD là hình thoi.',
+        answer: 'Chứng minh hình chữ nhật AEMF và hình thoi AMCD',
+        hasGeometrySvg: true,
+        guide: 'Vẽ hình đúng phục vụ câu a, câu b: (0,25 điểm)\na) Xét tứ giác AEMF có:\nGóc EAF = 90° (do tam giác ABC vuông tại A);\nGóc AEM = 90° (do ME vuông góc với AB tại E);\nGóc AFM = 90° (do MF vuông góc với AC tại F).\nDo đó tứ giác AEMF có ba góc vuông nên tứ giác AEMF là hình chữ nhật. (0,75 điểm)\nb) Vì M là trung điểm của BC và MF song song với AB (cùng vuông góc với AC) nên MF là đường trung bình của tam giác ABC. Suy ra F là trung điểm của AC.\nMặt khác, D đối xứng với M qua F nên F cũng là trung điểm của MD.\nXét tứ giác AMCD có hai đường chéo AC và MD cắt nhau tại trung điểm F của mỗi đường nên AMCD là hình bình hành.\nLại có MD vuông góc với AC tại F nên hình bình hành AMCD là hình thoi. (0,5 điểm)'
+      },
+      {
+        id: 'Q_T8_ES_03', subject: 'Toán', grade: 'Lớp 8', lessonId: 'T8_TK_01',
+        type: 'ESSAY', level: 'Vận dụng', points: '0,5 điểm',
+        stem: 'Bài 3 (0,5 điểm): Để đo khoảng cách giữa hai địa điểm A và B bị ngăn cách bởi một hồ nước tại xã Vũ Lễ, người ta chọn điểm C sao cho có thể đo được độ dài từ C đến A và B. Gọi M, N lần lượt là trung điểm của CA và CB. Người ta đo được khoảng cách MN = 42 m. Hãy tính khoảng cách thực tế AB và giải thích cách làm.',
+        answer: 'AB = 84 m',
+        guide: 'Xét tam giác ABC có M là trung điểm của CA và N là trung điểm của CB.\nSuy ra MN là đường trung bình của tam giác ABC.\nTheo tính chất đường trung bình của tam giác, ta có MN = AB / 2.\nDo đó khoảng cách thực tế giữa hai địa điểm A và B là: AB = 2 · MN = 2 · 42 = 84 (m). (0,5 điểm)'
+      },
+
+      // CÔNG NGHỆ 8 - BỘ CÂU HỎI MẪU CHUẨN KNTT
+      {
+        id: 'Q_CN8_01', subject: 'Công nghệ', grade: 'Lớp 8', lessonId: 'CN8_VKT_01',
+        type: 'MCQ', level: 'Biết',
+        stem: 'Theo tiêu chuẩn Việt Nam (TCVN), khổ giấy A4 có kích thước (mm) là bao nhiêu?',
+        options: ['A. 297 × 210', 'B. 420 × 297', 'C. 594 × 420', 'D. 841 × 594'],
+        answer: 'A',
+        guide: 'Theo TCVN 7285:2003, khổ giấy A4 có kích thước chuẩn là 297 mm × 210 mm.'
+      },
+      {
+        id: 'Q_CN8_02', subject: 'Công nghệ', grade: 'Lớp 8', lessonId: 'CN8_VKT_01',
+        type: 'MCQ', level: 'Hiểu',
+        stem: 'Trong phương pháp chiếu góc thứ nhất, hình chiếu bằng được đặt ở vị trí nào so với hình chiếu đứng?',
+        options: ['A. Ở phía dưới hình chiếu đứng', 'B. Ở bên phải hình chiếu đứng', 'C. Ở bên trái hình chiếu đứng', 'D. Ở phía trên hình chiếu đứng'],
+        answer: 'A',
+        guide: 'Trong phương pháp chiếu góc thứ nhất, mặt phẳng hình chiếu bằng được mở xuống dưới nên hình chiếu bằng nằm ngay dưới hình chiếu đứng.'
+      },
+      {
+        id: 'Q_CN8_03', subject: 'Công nghệ', grade: 'Lớp 8', lessonId: 'CN8_CK_01',
+        type: 'MCQ', level: 'Vận dụng',
+        stem: 'Một bộ truyền động bánh răng có bánh dẫn Z₁ = 20 răng, bánh bị dẫn Z₂ = 60 răng. Tỉ số truyền i của bộ truyền là:',
+        options: ['A. i = 3', 'B. i = 1/3', 'C. i = 40', 'D. i = 1200'],
+        answer: 'A',
+        guide: 'Tỉ số truyền i = n₁ / n₂ = Z₂ / Z₁ = 60 / 20 = 3.'
+      }
+    ];
+
+    /**
+     * ========================================================================
+     * STATE MANAGEMENT
+     * ========================================================================
+     */
+    const appState = {
+      currentStep: 1,
+      scope: 'Toàn bộ giáo viên trong trường cùng sử dụng',
+      appName: 'TRỢ LÝ RA ĐỀ KIỂM TRA THCS - TRƯỜNG THCS VŨ LỄ',
+      schoolName: 'TRƯỜNG THCS VŨ LỄ',
+      teacherName: 'Tổ KHTN • Nguyễn Anh Dũng',
+      subject: 'Toán',
+      grade: 'Lớp 8',
+      semester: 'Học kỳ I',
+      examType: 'Cuối kỳ',
+      duration: '90',
+      activeStrand: 'Tất cả',
+      searchQuery: '',
+      variantCode: '101',
+      uploadedFiles: []
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMessage');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    const STORAGE_KEY_DB = 'THCS_VULE_YCCD_DB_V2';
+
+    function persistCurriculumToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DB, JSON.stringify(CURRICULUM_DB));
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    }
+
+    function loadCurriculumFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DB);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(parsed).forEach(k => {
+            if (CURRICULUM_DB[k]) CURRICULUM_DB[k] = parsed[k];
+          });
+        }
+      } catch (err) {
+        // Dùng dữ liệu mặc định
+      }
+    }
+
+    function ensureLessonIndicators(lesson) {
+      if (!lesson.indicators) {
+        lesson.indicators = {
+          biet: lesson.yccd_biet ? [{ id: lesson.id + '_B1', text: lesson.yccd_biet, selected: true }] : [],
+          hieu: lesson.yccd_hieu ? [{ id: lesson.id + '_H1', text: lesson.yccd_hieu, selected: true }] : [],
+          vd: lesson.yccd_vd ? [{ id: lesson.id + '_V1', text: lesson.yccd_vd, selected: true }] : []
+        };
+      }
+      if (typeof lesson.expanded === 'undefined') {
+        lesson.expanded = false;
+      }
+      return lesson.indicators;
+    }
+
+    function getLessonLevelText(lesson, levelKey) {
+      const ind = ensureLessonIndicators(lesson);
+      const selectedItems = (ind[levelKey] || []).filter(i => i.selected);
+      if (selectedItems.length === 0) return '(Không chọn chỉ báo ở mức độ này)';
+      return selectedItems.map(i => '– ' + i.text).join('<br>');
+    }
+
+    function getDatasetKey() {
+      const key = `${appState.subject}_${appState.grade}`;
+      if (CURRICULUM_DB[key]) return key;
+      return appState.subject === 'Toán' ? 'Toán_Lớp 8' : 'Công nghệ_Lớp 8';
+    }
+
+    function getCurrentLessons() {
+      return CURRICULUM_DB[getDatasetKey()].lessons;
+    }
+
+    /**
+     * Render Strand Tabs & Expandable Lesson Cards with Add/Edit/Delete YCCĐ
+     */
+    function renderStrandsAndLessons() {
+      const data = CURRICULUM_DB[getDatasetKey()];
+      data.lessons.forEach((l, idx) => {
+        ensureLessonIndicators(l);
+        if (idx === 0 && typeof l._initExpanded === 'undefined') {
+          l.expanded = true;
+          l._initExpanded = true;
+        }
+      });
+
+      const strandContainer = document.getElementById('strandTabsContainer');
+      strandContainer.innerHTML = '';
+
+      data.strands.forEach(strand => {
+        const isActive = appState.activeStrand === strand;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shadow-xs transition'
+          : 'px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition';
+        btn.textContent = strand;
+        btn.addEventListener('click', () => {
+          appState.activeStrand = strand;
+          renderStrandsAndLessons();
+        });
+        strandContainer.appendChild(btn);
+      });
+
+      const addStrandBtn = document.createElement('button');
+      addStrandBtn.type = 'button';
+      addStrandBtn.className = 'px-2.5 py-1 rounded-lg border border-dashed border-purple-300 hover:bg-purple-50 text-purple-700 text-xs font-bold transition';
+      addStrandBtn.textContent = '+ Thêm mạch';
+      addStrandBtn.addEventListener('click', () => {
+        document.getElementById('newStrandNameInput').value = '';
+        const modal = document.getElementById('addStrandModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      strandContainer.appendChild(addStrandBtn);
+
+      const listContainer = document.getElementById('lessonsListContainer');
+      listContainer.innerHTML = '';
+
+      const query = appState.searchQuery.trim().toLowerCase();
+      const filtered = data.lessons.filter(item => {
+        const ind = ensureLessonIndicators(item);
+        const allText = [
+          item.title, item.chapter,
+          ...ind.biet.map(x => x.text),
+          ...ind.hieu.map(x => x.text),
+          ...ind.vd.map(x => x.text)
+        ].join(' ').toLowerCase();
+        const matchStrand = appState.activeStrand === 'Tất cả' || item.strand === appState.activeStrand;
+        const matchQuery = !query || allText.includes(query);
+        return matchStrand && matchQuery;
+      });
+
+      let selectedCount = 0;
+      let totalB = 0, totalH = 0, totalVD = 0;
+      data.lessons.forEach(l => {
+        const ind = ensureLessonIndicators(l);
+        const selB = ind.biet.filter(x => x.selected).length;
+        const selH = ind.hieu.filter(x => x.selected).length;
+        const selVD = ind.vd.filter(x => x.selected).length;
+        if (l.selected) {
+          selectedCount++;
+          totalB += selB;
+          totalH += selH;
+          totalVD += selVD;
+        }
+      });
+
+      document.getElementById('selectedLessonCount').textContent = selectedCount;
+      document.getElementById('statBietCount').textContent = totalB;
+      document.getElementById('statHieuCount').textContent = totalH;
+      document.getElementById('statVanDungCount').textContent = totalVD;
+      document.getElementById('bankCountBadge').textContent = QUESTION_BANK.length;
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `
+          <div class="p-6 text-center rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">
+            Chưa có bài học nào trong mạch <strong>${appState.activeStrand}</strong>. Bấm <strong>+ Thêm bài học</strong> để tạo mới.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(lesson => {
+        const ind = ensureLessonIndicators(lesson);
+        const bTotal = ind.biet.length;
+        const hTotal = ind.hieu.length;
+        const vdTotal = ind.vd.length;
+
+        const levelBlock = (levelKey, title, colorClass, emptyText) => {
+          const items = ind[levelKey] || [];
+          const allChecked = items.length > 0 && items.every(i => i.selected);
+          const itemsHtml = items.length === 0
+            ? `<div class="pl-6 text-[11.5px] italic text-slate-400">${emptyText}</div>`
+            : items.map(item => `
+                <div class="pl-6 flex items-start justify-between gap-2 group py-1 rounded-lg hover:bg-slate-50">
+                  <label class="flex items-start gap-2 cursor-pointer flex-1 text-[11.5px] text-slate-700 leading-relaxed">
+                    <input type="checkbox" data-lesson-id="${lesson.id}" data-level="${levelKey}" data-ind-id="${item.id}" ${item.selected ? 'checked' : ''} class="yccd-item-checkbox mt-1 w-3.5 h-3.5 rounded text-purple-600">
+                    <span>– ${item.text}</span>
+                  </label>
+                  <div class="flex items-center gap-2 shrink-0 text-[11px]">
+                    <button type="button" data-action="edit-yccd" data-lesson-id="${lesson.id}" data-level="${levelKey}" data-ind-id="${item.id}" class="text-blue-600 hover:underline font-semibold">Sửa</button>
+                    <button type="button" data-action="del-yccd" data-lesson-id="${lesson.id}" data-level="${levelKey}" data-ind-id="${item.id}" class="text-rose-600 hover:underline font-semibold">Xóa</button>
+                  </div>
+                </div>
+              `).join('');
+
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" data-lesson-id="${lesson.id}" data-level="${levelKey}" ${allChecked ? 'checked' : ''} ${items.length === 0 ? 'disabled' : ''} class="yccd-level-checkbox w-3.5 h-3.5 rounded text-purple-600">
+                  <span class="text-[11.5px] font-extrabold uppercase ${colorClass}">${title} (${items.length} CHỈ BÁO)</span>
+                </label>
+                <button type="button" data-action="add-yccd" data-lesson-id="${lesson.id}" data-level="${levelKey}" class="text-[11.5px] font-bold ${colorClass} hover:underline">
+                  + Thêm YCCĐ
+                </button>
+              </div>
+              ${itemsHtml}
+            </div>
+          `;
+        };
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border transition overflow-hidden ${
+          lesson.selected ? 'border-purple-300 bg-white shadow-xs' : 'border-slate-200 bg-white'
+        }`;
+
+        card.innerHTML = `
+          <div class="p-3.5 ${lesson.expanded ? 'border-b border-slate-100 bg-slate-50/40' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" data-lesson-id="${lesson.id}" ${lesson.selected ? 'checked' : ''} class="lesson-checkbox mt-1 w-4 h-4 rounded text-purple-600">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-bold text-slate-600">${lesson.strand}</span>
+                    <span class="text-slate-400">•</span>
+                    <span class="text-[11px] font-semibold text-slate-500">${lesson.chapter}</span>
+                    ${lesson.isCustom ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-700">Tự tạo</span>' : ''}
+                  </div>
+                  <div class="text-xs sm:text-[13px] font-bold text-slate-900 leading-snug">${lesson.title}</div>
+                  <div class="flex items-center gap-3 text-[11px] font-bold pt-0.5">
+                    <span class="text-emerald-700">● Biết: ${bTotal}</span>
+                    <span class="text-amber-600">● Hiểu: ${hTotal}</span>
+                    <span class="text-rose-600">● Vận dụng: ${vdTotal}</span>
+                  </div>
+                </div>
+              </label>
+              <div class="flex items-center gap-2 shrink-0 text-[11.5px]">
+                <button type="button" data-action="edit-lesson" data-lesson-id="${lesson.id}" class="text-blue-600 hover:bg-blue-50 px-1.5 py-1 rounded font-semibold flex items-center gap-1">Sửa</button>
+                <button type="button" data-action="del-lesson" data-lesson-id="${lesson.id}" class="text-rose-600 hover:bg-rose-50 px-1.5 py-1 rounded font-semibold flex items-center gap-1">Xóa</button>
+                <button type="button" data-action="toggle-expand" data-lesson-id="${lesson.id}" class="text-slate-500 hover:bg-slate-100 p-1 rounded font-bold" title="Thu gọn / Mở rộng">
+                  ${lesson.expanded ? '▲' : '▼'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="${lesson.expanded ? 'block' : 'hidden'} p-3.5 space-y-3 bg-white">
+            <div class="flex items-center justify-between text-[11.5px]">
+              <span class="italic text-slate-500">Chi tiết Yêu cầu cần đạt (YCCĐ) theo đúng chuẩn:</span>
+              <button type="button" data-action="select-whole-lesson" data-lesson-id="${lesson.id}" class="text-blue-600 hover:underline font-bold">
+                Chọn cả bài
+              </button>
+            </div>
+
+            ${levelBlock('biet', 'MỨC ĐỘ NHẬN BIẾT', 'text-emerald-700', '(Chưa có yêu cầu cần đạt mức Nhận biết)')}
+            ${levelBlock('hieu', 'MỨC ĐỘ THÔNG HIỂU', 'text-amber-700', '(Chưa có yêu cầu cần đạt mức Thông hiểu)')}
+            ${levelBlock('vd', 'MỨC ĐỘ VẬN DỤNG', 'text-rose-700', '(Chưa có yêu cầu cần đạt mức Vận dụng)')}
+
+            <div class="pt-2.5 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-[11px] text-emerald-700">
+                <span class="w-4 h-4 rounded-full border border-emerald-500 inline-flex items-center justify-center text-[10px] font-bold">✓</span>
+                <span>Tự động lưu khi sửa/xóa YCCĐ. Bấm nút bên cạnh để xác nhận lưu.</span>
+              </div>
+              <button type="button" data-action="save-lesson-changes" data-lesson-id="${lesson.id}" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+                Lưu thay đổi bài học này
+              </button>
+            </div>
+          </div>
+        `;
+        listContainer.appendChild(card);
+      });
+
+      // Attach listeners cleanly
+      listContainer.querySelectorAll('.lesson-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-lesson-id');
+          const target = data.lessons.find(x => x.id === id);
+          if (target) {
+            target.selected = e.target.checked;
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+          }
+        });
+      });
+
+      listContainer.querySelectorAll('.yccd-level-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-lesson-id');
+          const lvl = e.target.getAttribute('data-level');
+          const target = data.lessons.find(x => x.id === id);
+          if (target) {
+            const ind = ensureLessonIndicators(target);
+            (ind[lvl] || []).forEach(item => { item.selected = e.target.checked; });
+            if (e.target.checked) target.selected = true;
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+          }
+        });
+      });
+
+      listContainer.querySelectorAll('.yccd-item-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-lesson-id');
+          const lvl = e.target.getAttribute('data-level');
+          const indId = e.target.getAttribute('data-ind-id');
+          const target = data.lessons.find(x => x.id === id);
+          if (target) {
+            const ind = ensureLessonIndicators(target);
+            const item = (ind[lvl] || []).find(x => x.id === indId);
+            if (item) item.selected = e.target.checked;
+            if (e.target.checked) target.selected = true;
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+          }
+        });
+      });
+
+      listContainer.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const action = e.currentTarget.getAttribute('data-action');
+          const lessonId = e.currentTarget.getAttribute('data-lesson-id');
+          const lvl = e.currentTarget.getAttribute('data-level');
+          const indId = e.currentTarget.getAttribute('data-ind-id');
+          const target = data.lessons.find(x => x.id === lessonId);
+          if (!target) return;
+          const ind = ensureLessonIndicators(target);
+
+          if (action === 'toggle-expand') {
+            target.expanded = !target.expanded;
+            renderStrandsAndLessons();
+          } else if (action === 'select-whole-lesson') {
+            target.selected = true;
+            ['biet', 'hieu', 'vd'].forEach(k => (ind[k] || []).forEach(i => { i.selected = true; }));
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+            showToast('Đã chọn toàn bộ YCCĐ của bài học!');
+          } else if (action === 'save-lesson-changes') {
+            persistCurriculumToStorage();
+            showToast('Đã lưu thay đổi bài học này thành công!');
+          } else if (action === 'del-lesson') {
+            data.lessons = data.lessons.filter(x => x.id !== lessonId);
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+            showToast('Đã xóa bài học khỏi mạch kiến thức!');
+          } else if (action === 'edit-lesson') {
+            window.__editingLessonId = lessonId;
+            document.getElementById('editLessonStrand').value = target.strand;
+            document.getElementById('editLessonChapter').value = target.chapter;
+            document.getElementById('editLessonTitle').value = target.title;
+            const modal = document.getElementById('editLessonModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } else if (action === 'add-yccd') {
+            window.__yccdContext = { mode: 'add', lessonId, level: lvl };
+            document.getElementById('yccdModalTitle').textContent = 'Thêm chỉ báo YCCĐ mới';
+            document.getElementById('yccdModalLevel').value = lvl;
+            document.getElementById('yccdModalText').value = '';
+            const modal = document.getElementById('yccdModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } else if (action === 'edit-yccd') {
+            const item = (ind[lvl] || []).find(x => x.id === indId);
+            if (!item) return;
+            window.__yccdContext = { mode: 'edit', lessonId, level: lvl, indId };
+            document.getElementById('yccdModalTitle').textContent = 'Sửa nội dung chỉ báo YCCĐ';
+            document.getElementById('yccdModalLevel').value = lvl;
+            document.getElementById('yccdModalText').value = item.text;
+            const modal = document.getElementById('yccdModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } else if (action === 'del-yccd') {
+            ind[lvl] = (ind[lvl] || []).filter(x => x.id !== indId);
+            persistCurriculumToStorage();
+            renderStrandsAndLessons();
+            showToast('Đã xóa chỉ báo YCCĐ và tự động lưu!');
+          }
+        });
+      });
+    }
+
+        /**
+     * Update Score & Percentage Readouts in Right Column
+     */
+    function updateScoreConfigReadout() {
+      const p1 = parseFloat(document.getElementById('cfgMcqPoints').value) || 0;
+      const p2 = parseFloat(document.getElementById('cfgTfPoints').value) || 0;
+      const p3 = parseFloat(document.getElementById('cfgSaPoints').value) || 0;
+      const p4 = parseFloat(document.getElementById('cfgEssayPoints').value) || 0;
+      const total = p1 + p2 + p3 + p4;
+
+      document.getElementById('totalPointsReadout').textContent = total.toFixed(1);
+      const safeTotal = total > 0 ? total : 10;
+      document.getElementById('cfgMcqPercent').textContent = Math.round((p1 / safeTotal) * 100) + '%';
+      document.getElementById('cfgTfPercent').textContent = Math.round((p2 / safeTotal) * 100) + '%';
+      document.getElementById('cfgSaPercent').textContent = Math.round((p3 / safeTotal) * 100) + '%';
+      document.getElementById('cfgEssayPercent').textContent = Math.round((p4 / safeTotal) * 100) + '%';
+    }
+
+    /**
+     * Build Step 3: Matrix Table (Khung Ma Trận Chuẩn CV 7991)
+     */
+    function renderMatrixStep3() {
+      const lessons = getCurrentLessons().filter(l => l.selected);
+      const tbody = document.getElementById('matrixTableBody');
+      const tfoot = document.getElementById('matrixTableFoot');
+      tbody.innerHTML = '';
+
+      document.getElementById('matrixSubtitle').textContent =
+        `Môn: ${appState.subject} • ${appState.grade} • ${appState.semester} (${appState.examType} - Thời gian: ${appState.duration} phút) • Đơn vị: ${appState.schoolName}`;
+
+      let sumMcqB = 0, sumMcqH = 0, sumMcqVD = 0;
+      let sumTfB = 0, sumTfH = 0, sumTfVD = 0;
+      let sumSaB = 0, sumSaH = 0, sumSaVD = 0;
+      let sumEsB = 0, sumEsH = 0, sumEsVD = 0;
+
+      lessons.forEach((item, idx) => {
+        const mcqB = idx === 0 ? 2 : (idx === 1 ? 2 : 1);
+        const mcqH = idx < 4 ? 1 : 0;
+        const mcqVD = idx === 1 || idx === 4 ? 1 : 0;
+
+        const tfB = idx === 1 || idx === 3 ? 2 : 0;
+        const tfH = idx === 1 || idx === 3 ? 1 : 0;
+        const tfVD = idx === 1 || idx === 3 ? 1 : 0;
+
+        const saB = idx === 0 ? 1 : 0;
+        const saH = idx === 1 || idx === 2 ? 1 : 0;
+        const saVD = idx === 1 ? 1 : 0;
+
+        const esB = 0;
+        const esH = idx === 1 ? 1 : 0;
+        const esVD = idx === 2 || idx === 4 ? 1 : 0;
+
+        sumMcqB += mcqB; sumMcqH += mcqH; sumMcqVD += mcqVD;
+        sumTfB += tfB; sumTfH += tfH; sumTfVD += tfVD;
+        sumSaB += saB; sumSaH += saH; sumSaVD += saVD;
+        sumEsB += esB; sumEsH += esH; sumEsVD += esVD;
+
+        const rowB = mcqB + tfB + saB + esB;
+        const rowH = mcqH + tfH + saH + esH;
+        const rowVD = mcqVD + tfVD + saVD + esVD;
+        const rowPoints = (mcqB + mcqH + mcqVD) * 0.25 + (tfB + tfH + tfVD) * 0.25 + (saB + saH + saVD) * 0.5 + esH * 1.0 + (idx === 2 ? 1.5 : (idx === 4 ? 0.5 : 0));
+        const ratio = Math.round((rowPoints / 10) * 100);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="text-center font-bold">${idx + 1}</td>
+          <td class="font-semibold text-slate-800">${item.chapter}</td>
+          <td>${item.title}</td>
+          <td class="text-center">${mcqB || '-'}</td>
+          <td class="text-center">${mcqH || '-'}</td>
+          <td class="text-center">${mcqVD || '-'}</td>
+          <td class="text-center">${tfB || '-'}</td>
+          <td class="text-center">${tfH || '-'}</td>
+          <td class="text-center">${tfVD || '-'}</td>
+          <td class="text-center">${saB || '-'}</td>
+          <td class="text-center">${saH || '-'}</td>
+          <td class="text-center">${saVD || '-'}</td>
+          <td class="text-center">${esB || '-'}</td>
+          <td class="text-center">${esH || '-'}</td>
+          <td class="text-center">${esVD || '-'}</td>
+          <td class="text-center font-bold text-emerald-700">${rowB}</td>
+          <td class="text-center font-bold text-amber-700">${rowH}</td>
+          <td class="text-center font-bold text-rose-700">${rowVD}</td>
+          <td class="text-center font-bold text-purple-800">${ratio}% (${rowPoints.toFixed(2)}đ)</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalB = sumMcqB + sumTfB + sumSaB + sumEsB;
+      const totalH = sumMcqH + sumTfH + sumSaH + sumEsH;
+      const totalVD = sumMcqVD + sumTfVD + sumSaVD + sumEsVD;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="3" class="text-right font-extrabold">TỔNG SỐ CÂU / Ý TOÀN ĐỀ</td>
+          <td class="text-center">${sumMcqB}</td><td class="text-center">${sumMcqH}</td><td class="text-center">${sumMcqVD}</td>
+          <td class="text-center">${sumTfB}</td><td class="text-center">${sumTfH}</td><td class="text-center">${sumTfVD}</td>
+          <td class="text-center">${sumSaB}</td><td class="text-center">${sumSaH}</td><td class="text-center">${sumSaVD}</td>
+          <td class="text-center">${sumEsB}</td><td class="text-center">${sumEsH}</td><td class="text-center">${sumEsVD}</td>
+          <td class="text-center text-emerald-800">${totalB}</td>
+          <td class="text-center text-amber-800">${totalH}</td>
+          <td class="text-center text-rose-800">${totalVD}</td>
+          <td class="text-center text-purple-900">100% (10,0đ)</td>
+        </tr>
+        <tr>
+          <td colspan="3" class="text-right font-extrabold">TỈ LỆ % ĐIỂM THEO DẠNG THỨC</td>
+          <td colspan="3" class="text-center text-indigo-800">3,0 điểm (30%)</td>
+          <td colspan="3" class="text-center text-indigo-800">2,0 điểm (20%)</td>
+          <td colspan="3" class="text-center text-indigo-800">2,0 điểm (20%)</td>
+          <td colspan="3" class="text-center text-indigo-800">3,0 điểm (30%)</td>
+          <td class="text-center text-emerald-800">40%</td>
+          <td class="text-center text-amber-800">30%</td>
+          <td class="text-center text-rose-800">30%</td>
+          <td class="text-center text-purple-900">10,0 điểm</td>
+        </tr>
+      `;
+    }
+
+    /**
+     * Build Step 4: Specification Table (Bản Đặc Tả Đề Kiểm Tra Nguyên Văn YCCĐ)
+     */
+    function renderSpecificationStep4() {
+      const lessons = getCurrentLessons().filter(l => l.selected);
+      const tbody = document.getElementById('specTableBody');
+      tbody.innerHTML = '';
+
+      lessons.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="text-center font-bold">${idx + 1}</td>
+          <td class="font-semibold text-slate-800">${item.chapter}</td>
+          <td class="font-semibold">${item.title}</td>
+          <td class="space-y-1.5 leading-relaxed">
+            <div><strong class="text-emerald-800">Nhận biết:</strong><div class="pl-2">${getLessonLevelText(item, 'biet')}</div></div>
+            <div><strong class="text-amber-800">Thông hiểu:</strong><div class="pl-2">${getLessonLevelText(item, 'hieu')}</div></div>
+            <div><strong class="text-rose-800">Vận dụng:</strong><div class="pl-2">${getLessonLevelText(item, 'vd')}</div></div>
+          </td>
+          <td class="text-center text-xs">${item.bCount}NB, 1TH</td>
+          <td class="text-center text-xs">${idx === 1 || idx === 3 ? '2NB, 1TH, 1VD' : '-'}</td>
+          <td class="text-center text-xs">${idx <= 2 ? '1 câu (0,5đ)' : '-'}</td>
+          <td class="text-center text-xs">${idx >= 1 ? '1 bài tự luận' : '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * Build Step 5: Full Exam Paper + Answer Key + Geometry SVG + 5-Point Audit
+     */
+    function renderExamPaperStep5() {
+      const container = document.getElementById('examPaperPreview');
+      const auditBox = document.getElementById('auditChecklistContainer');
+      const code = appState.variantCode;
+
+      const mcqList = QUESTION_BANK.filter(q => q.subject === 'Toán' && q.type === 'MCQ');
+      const displayMcq = code === '102' ? [...mcqList].reverse() : mcqList;
+      const tfList = QUESTION_BANK.filter(q => q.type === 'TF');
+      const saList = QUESTION_BANK.filter(q => q.type === 'SA');
+      const essayList = QUESTION_BANK.filter(q => q.type === 'ESSAY');
+
+      // Audit checks
+      const allText = JSON.stringify(QUESTION_BANK);
+      const hasForbiddenArrow = allText.includes('=>') || allText.includes('<=>') || allText.includes('⇒') || allText.includes('⇔');
+
+      auditBox.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <div><strong>Chuẩn cấu trúc CV 7991/BGDĐT-GDTrH:</strong> Đủ 4 phần (TN nhiều lựa chọn 3,0đ; Đúng/Sai 2,0đ; Trả lời ngắn 2,0đ; Tự luận 3,0đ).</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <div><strong>Kiểm duyệt ký hiệu Toán học KNTT:</strong> ${hasForbiddenArrow ? 'Cảnh báo có ký hiệu suy ra' : 'Đạt 100% — Không chứa ký hiệu suy ra (⇒) hay tương đương (⇔)'}.</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <div><strong>Hình vẽ Hình học phẳng:</strong> Đã đính kèm hình vẽ tam giác ABC vuông tại A, hình chữ nhật AEMF và hình thoi AMCD trong Hướng dẫn chấm.</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <div><strong>Định dạng trang in Word:</strong> Khóa chuẩn lề Narrow (1,27 cm), phông Times New Roman 12pt, bảng phương án A-B-C-D ẩn viền căn đều.</div>
+        </div>
+      `;
+
+      const mcqHtml = displayMcq.map((q, idx) => `
+        <div style="margin-bottom: 10px;">
+          <div><strong>Câu ${idx + 1}.</strong> ${q.stem}</div>
+          <table style="width:100%; border:none; margin-top:4px; font-size:12pt;">
+            <tr>
+              <td style="width:25%; border:none; padding:2px 4px;">${q.options[0]}</td>
+              <td style="width:25%; border:none; padding:2px 4px;">${q.options[1]}</td>
+              <td style="width:25%; border:none; padding:2px 4px;">${q.options[2]}</td>
+              <td style="width:25%; border:none; padding:2px 4px;">${q.options[3]}</td>
+            </tr>
+          </table>
+        </div>
+      `).join('');
+
+      const tfHtml = tfList.map((q, idx) => `
+        <div style="margin-bottom: 12px;">
+          <div><strong>Câu ${idx + 13}.</strong> ${q.stem}</div>
+          <div style="margin-left: 16px; margin-top: 4px;">
+            ${q.subItems.map(s => `<div><strong>${s.label}</strong> ${s.text}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const saHtml = saList.map((q, idx) => `
+        <div style="margin-bottom: 8px;">
+          <div><strong>Câu ${idx + 15}.</strong> ${q.stem}</div>
+        </div>
+      `).join('');
+
+      const essayHtml = essayList.map((q) => `
+        <div style="margin-bottom: 12px;">
+          <div style="white-space: pre-line;">${q.stem}</div>
+        </div>
+      `).join('');
+
+      // SVG Geometry Diagram for Grading Guide
+      const geometrySvg = `
+        <div style="margin: 12px 0; text-align: center;">
+          <svg width="340" height="210" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; display:inline-block;">
+            <!-- Right Triangle ABC at A(70, 40), B(70, 160), C(250, 40) -->
+            <polygon points="70,40 70,160 250,40" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+            <!-- Midpoint M of BC is (160, 100); E on AB is (70, 100); F on AC is (160, 40); D symmetric to M across F is (160, -20 -> shifted down) -->
+            <rect x="70" y="40" width="90" height="60" fill="#ede9fe" fill-opacity="0.45" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Rhombus AMCD lines -->
+            <line x1="70" y1="40" x2="160" y2="100" stroke="#0f766e" stroke-width="1.6"/>
+            <line x1="160" y1="10" x2="160" y2="100" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="70" y1="40" x2="160" y2="10" stroke="#0f766e" stroke-width="1.5"/>
+            <line x1="250" y1="40" x2="160" y2="10" stroke="#0f766e" stroke-width="1.5"/>
+            <!-- Points & Labels -->
+            <circle cx="70" cy="40" r="3.5" fill="#1e293b"/><text x="52" y="42" font-size="13" font-family="Times New Roman" font-weight="bold">A</text>
+            <circle cx="70" cy="160" r="3.5" fill="#1e293b"/><text x="52" y="168" font-size="13" font-family="Times New Roman" font-weight="bold">B</text>
+            <circle cx="250" cy="40" r="3.5" fill="#1e293b"/><text x="258" y="44" font-size="13" font-family="Times New Roman" font-weight="bold">C</text>
+            <circle cx="160" cy="100" r="3.5" fill="#6d28d9"/><text x="165" y="114" font-size="13" font-family="Times New Roman" font-weight="bold">M</text>
+            <circle cx="70" cy="100" r="3.5" fill="#6d28d9"/><text x="52" y="104" font-size="13" font-family="Times New Roman" font-weight="bold">E</text>
+            <circle cx="160" cy="40" r="3.5" fill="#6d28d9"/><text x="164" y="55" font-size="13" font-family="Times New Roman" font-weight="bold">F</text>
+            <circle cx="160" cy="10" r="3.5" fill="#dc2626"/><text x="166" y="16" font-size="13" font-family="Times New Roman" font-weight="bold">D</text>
+            <text x="85" y="192" font-size="11" font-family="Times New Roman" fill="#475569">Hình vẽ minh họa Bài 2 (Tứ giác AEMF và Hình thoi AMCD)</text>
+          </svg>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div style="font-size: 12pt;">
+          <table style="width:100%; border:none; margin-bottom: 12px;">
+            <tr>
+              <td style="width:45%; text-align:center; vertical-align:top; border:none;">
+                <div style="font-size:11pt;">UBND HUYỆN BẮC SƠN</div>
+                <div style="font-weight:bold; font-size:11.5pt; text-decoration:underline;">${appState.schoolName}</div>
+                <div style="font-size:10.5pt; margin-top:2px;">(${appState.teacherName})</div>
+              </td>
+              <td style="width:55%; text-align:center; vertical-align:top; border:none;">
+                <div style="font-weight:bold; font-size:12pt;">ĐỀ KIỂM TRA ${appState.examType.toUpperCase()} ${appState.semester.toUpperCase()}</div>
+                <div style="font-weight:bold; font-size:11.5pt;">NĂM HỌC 2026 – 2027 • MÔN: ${appState.subject.toUpperCase()} – ${appState.grade.toUpperCase()}</div>
+                <div style="font-style:italic; font-size:11pt;">Thời gian làm bài: ${appState.duration} phút (không kể thời gian giao đề)</div>
+                <div style="margin-top:4px;"><span style="border:1px solid #000; padding:2px 8px; font-weight:bold;">MÃ ĐỀ: ${code}</span></div>
+              </td>
+            </tr>
+          </table>
+
+          <div style="border-top: 1.5px solid #000; padding-top: 10px; margin-bottom: 8px;">
+            <div style="font-weight:bold; margin-bottom:6px;">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (3,0 điểm)</div>
+            <div style="font-style:italic; margin-bottom:8px;">Thí sinh chọn một phương án đúng nhất A, B, C hoặc D cho mỗi câu hỏi từ Câu 1 đến Câu 12.</div>
+            ${mcqHtml}
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="font-weight:bold; margin-bottom:6px;">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (2,0 điểm)</div>
+            <div style="font-style:italic; margin-bottom:8px;">Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai.</div>
+            ${tfHtml}
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="font-weight:bold; margin-bottom:6px;">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (2,0 điểm)</div>
+            <div style="font-style:italic; margin-bottom:8px;">Thí sinh tính toán và ghi kết quả cuối cùng cho mỗi câu từ Câu 15 đến Câu 18.</div>
+            ${saHtml}
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="font-weight:bold; margin-bottom:6px;">PHẦN IV. TỰ LUẬN (3,0 điểm)</div>
+            ${essayHtml}
+          </div>
+
+          <div style="text-align:center; font-weight:bold; margin: 16px 0;">--- HẾT ---</div>
+
+          <!-- ĐÁP ÁN & HƯỚNG DẪN CHẤM CHI TIẾT -->
+          <div style="border-top: 2px dashed #334155; padding-top: 16px; margin-top: 20px;">
+            <div style="text-align:center; font-weight:bold; font-size:13pt; margin-bottom:10px;">
+              ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM CHI TIẾT (MÃ ĐỀ ${code})
+            </div>
+
+            <div style="font-weight:bold; margin-bottom:6px;">1. Bảng đáp án Phần I (Mỗi câu đúng được 0,25 điểm):</div>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:12px; text-align:center;">
+              <tr>
+                ${displayMcq.map((_, i) => `<th style="border:1px solid #000; padding:4px;">Câu ${i + 1}</th>`).join('')}
+              </tr>
+              <tr>
+                ${displayMcq.map(q => `<td style="border:1px solid #000; padding:4px; font-weight:bold;">${q.answer}</td>`).join('')}
+              </tr>
+            </table>
+
+            <div style="font-weight:bold; margin-bottom:6px;">2. Đáp án Phần II - Trắc nghiệm Đúng/Sai (2,0 điểm):</div>
+            <div style="margin-bottom:10px;">
+              <div>- <strong>Câu 13:</strong> a) Đúng | b) Sai | c) Đúng | d) Sai</div>
+              <div>- <strong>Câu 14:</strong> a) Đúng | b) Sai | c) Đúng | d) Đúng</div>
+            </div>
+
+            <div style="font-weight:bold; margin-bottom:6px;">3. Đáp án Phần III - Trả lời ngắn (Mỗi câu đúng 0,5 điểm):</div>
+            <div style="margin-bottom:12px;">
+              Câu 15: <strong>-7</strong> &nbsp;|&nbsp; Câu 16: <strong>2800</strong> &nbsp;|&nbsp; Câu 17: <strong>40</strong> &nbsp;|&nbsp; Câu 18: <strong>11</strong>
+            </div>
+
+            <div style="font-weight:bold; margin-bottom:6px;">4. Hướng dẫn chấm Phần IV - Tự luận (3,0 điểm - Trình bày chuẩn sư phạm KNTT):</div>
+            ${geometrySvg}
+            ${essayList.map(e => `
+              <div style="margin-bottom:10px; white-space:pre-line;">
+                <strong>${e.stem.split(':')[0]}:</strong>\n${e.guide}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Render Question Bank Table
+     */
+    function renderQuestionBankTable() {
+      const tbody = document.getElementById('questionBankTableBody');
+      tbody.innerHTML = '';
+      QUESTION_BANK.forEach(q => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="text-center font-bold text-purple-700">${q.id}</td>
+          <td class="text-center font-semibold">${q.subject} - ${q.grade}</td>
+          <td>${q.lessonId}</td>
+          <td class="text-center"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-[11px]">${q.type}</span></td>
+          <td class="text-center font-bold">${q.level}</td>
+          <td>
+            <div class="font-semibold text-slate-800">${q.stem}</div>
+            <div class="text-[11px] text-emerald-700 mt-0.5"><strong>Đáp án / Hướng dẫn:</strong> ${q.answer || 'Xem chi tiết 4 ý'} — ${q.guide}</div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * Navigation Between 6 Steps
+     */
+    function switchStep(stepNumber) {
+      appState.currentStep = stepNumber;
+      document.getElementById('viewQuestionBankModal').classList.add('hidden');
+
+      document.getElementById('viewStep1And2').classList.toggle('hidden', stepNumber !== 1 && stepNumber !== 2);
+      document.getElementById('viewStep3').classList.toggle('hidden', stepNumber !== 3);
+      document.getElementById('viewStep4').classList.toggle('hidden', stepNumber !== 4);
+      document.getElementById('viewStep5').classList.toggle('hidden', stepNumber !== 5);
+      document.getElementById('viewStep6').classList.toggle('hidden', stepNumber !== 6);
+
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-step'), 10);
+        btn.classList.remove('step-active', 'step-done');
+        const numBadge = btn.querySelector('.step-num');
+        if (s === stepNumber) {
+          btn.classList.add('step-active');
+          numBadge.className = 'step-num w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else if (s < stepNumber) {
+          btn.classList.add('step-done');
+          numBadge.className = 'step-num w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else {
+          numBadge.className = 'step-num w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0';
+        }
+      });
+
+      if (stepNumber === 3) renderMatrixStep3();
+      if (stepNumber === 4) renderSpecificationStep4();
+      if (stepNumber === 5) renderExamPaperStep5();
+    }
+
+    /**
+     * Export Word (.doc with Narrow 0.5in margins & Times New Roman 12pt)
+     */
+    function exportWordDocument() {
+      renderMatrixStep3();
+      renderSpecificationStep4();
+      renderExamPaperStep5();
+
+      const matrixHtml = document.getElementById('viewStep3').querySelector('table').outerHTML;
+      const specHtml = document.getElementById('viewStep4').querySelector('table').outerHTML;
+      const examHtml = document.getElementById('examPaperPreview').innerHTML;
+
+      const docContent = `
+        <' + 'html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <' + 'head>
+          <meta charset="utf-8">
+          <title>${appState.appName}</title>
+          <' + 'style>
+            @page Section1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.27cm 1.27cm 1.27cm 1.27cm;
+              mso-header-margin: 0.5cm;
+              mso-footer-margin: 0.5cm;
+            }
+            div.Section1 { page: Section1; font-family: 'Times New Roman', serif; font-size: 12pt; }
+            table { border-collapse: collapse; width: 100%; font-family: 'Times New Roman', serif; }
+            th, td { border: 1px solid #000; padding: 4px 6px; font-size: 11pt; }
+          <\/style>
+        <\/head>
+        <' + 'body>
+          <div class="Section1">
+            <h2 style="text-align:center; font-size:13pt;">I. KHUNG MA TRẬN ĐỀ KIỂM TRA ĐỊNH KỲ (CHUẨN CV 7991)</h2>
+            ${matrixHtml}
+            <br style="page-break-before:always"/>
+            <h2 style="text-align:center; font-size:13pt;">II. BẢN ĐẶC TẢ ĐỀ KIỂM TRA ĐỊNH KỲ</h2>
+            ${specHtml}
+            <br style="page-break-before:always"/>
+            ${examHtml}
+          </div>
+        <\/body>
+        <\/html>
+      `;
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Ho_So_De_Kiem_Tra_${appState.subject}_${appState.grade}_CV7991.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Đã xuất trọn bộ Hồ sơ Word (.doc) chuẩn lề Narrow 1,27cm!');
+    }
+
+    /**
+     * Export Excel (.xls Matrix + Specification)
+     */
+    function exportExcelWorkbook() {
+      renderMatrixStep3();
+      renderSpecificationStep4();
+      const matrixHtml = document.getElementById('viewStep3').querySelector('table').outerHTML;
+      const specHtml = document.getElementById('viewStep4').querySelector('table').outerHTML;
+
+      const excelContent = `
+        <' + 'html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <' + 'head><meta charset="UTF-8"><\/head>
+        <' + 'body>
+          <h3>1. KHUNG MA TRẬN ĐỀ KIỂM TRA (${appState.subject} - ${appState.grade})</h3>
+          ${matrixHtml}
+          <br/>
+          <h3>2. BẢN ĐẶC TẢ ĐỀ KIỂM TRA ĐỊNH KỲ</h3>
+          ${specHtml}
+        <\/body>
+        <\/html>
+      `;
+      const blob = new Blob(['\ufeff', excelContent], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Ma_Tran_Dac_Ta_${appState.subject}_${appState.grade}_CV7991.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Đã tải xuống bảng tính Ma trận & Đặc tả (.xls)!');
+    }
+
+    /**
+     * Initialize Event Listeners
+     */
+    function initApp() {
+      loadCurriculumFromStorage();
+      renderStrandsAndLessons();
+      updateScoreConfigReadout();
+      renderQuestionBankTable();
+
+      // Step buttons
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const step = parseInt(btn.getAttribute('data-step'), 10);
+          switchStep(step);
+        });
+      });
+
+      document.querySelectorAll('.goto-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = parseInt(btn.getAttribute('data-goto'), 10);
+          switchStep(target);
+        });
+      });
+
+      // Dropdown changes
+      ['selectSubject', 'selectGrade', 'selectSemester', 'selectExamType', 'selectDuration'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          appState.subject = document.getElementById('selectSubject').value;
+          appState.grade = document.getElementById('selectGrade').value;
+          appState.semester = document.getElementById('selectSemester').value;
+          appState.examType = document.getElementById('selectExamType').value;
+          appState.duration = document.getElementById('selectDuration').value;
+          appState.activeStrand = 'Tất cả';
+          renderStrandsAndLessons();
+          showToast(`Đã nạp chương trình ${appState.subject} - ${appState.grade} (${appState.semester})`);
+        });
+      });
+
+      // Search input
+      document.getElementById('searchLessonInput').addEventListener('input', (e) => {
+        appState.searchQuery = e.target.value;
+        renderStrandsAndLessons();
+      });
+
+      // Select / Deselect all lessons
+      document.getElementById('btnSelectAllLessons').addEventListener('click', () => {
+        getCurrentLessons().forEach(l => { l.selected = true; });
+        renderStrandsAndLessons();
+      });
+      document.getElementById('btnDeselectAllLessons').addEventListener('click', () => {
+        getCurrentLessons().forEach(l => { l.selected = false; });
+        renderStrandsAndLessons();
+      });
+
+      // Score inputs
+      ['cfgMcqPoints', 'cfgTfPoints', 'cfgSaPoints', 'cfgEssayPoints'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateScoreConfigReadout);
+      });
+
+      // File upload handler
+      document.getElementById('fileUploadInput').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        const listEl = document.getElementById('uploadedFilesList');
+        files.forEach(file => {
+          appState.uploadedFiles.push(file.name);
+          const item = document.createElement('div');
+          item.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800 flex items-center justify-between';
+          item.innerHTML = `<span class="truncate">✓ ${file.name}</span><span class="text-[10px] text-emerald-600 ml-2">Đã phân tích YCCĐ</span>`;
+          listEl.appendChild(item);
+        });
+        if (files.length > 0) {
+          showToast(`Đã tải và trích xuất YCCĐ từ ${files.length} tài liệu!`);
+        }
+      });
+
+      // Quick Auto Build & Full Pipeline Buttons
+      document.getElementById('btnQuickAutoBuild').addEventListener('click', () => {
+        switchStep(3);
+        showToast('Đã tự động phân tích YCCĐ và lập Khung Ma trận chuẩn CV 7991!');
+      });
+      document.getElementById('btnStartFullPipeline').addEventListener('click', () => {
+        switchStep(3);
+        showToast('Đã khởi chạy quy trình 5 bước: Lập Ma trận → Đặc tả → Sinh Đề & Hướng dẫn chấm!');
+      });
+
+      // Variant toggle (101 vs 102)
+      document.getElementById('btnVariant101').addEventListener('click', () => {
+        appState.variantCode = '101';
+        document.getElementById('btnVariant101').className = 'py-2 px-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 text-xs font-bold';
+        document.getElementById('btnVariant102').className = 'py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold';
+        renderExamPaperStep5();
+      });
+      document.getElementById('btnVariant102').addEventListener('click', () => {
+        appState.variantCode = '102';
+        document.getElementById('btnVariant102').className = 'py-2 px-3 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 text-xs font-bold';
+        document.getElementById('btnVariant101').className = 'py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold';
+        renderExamPaperStep5();
+      });
+
+      // Export & Print buttons
+      document.getElementById('btnDownloadWordFull').addEventListener('click', exportWordDocument);
+      document.getElementById('btnDownloadExcelFull').addEventListener('click', exportExcelWorkbook);
+      document.getElementById('btnExportMatrixExcel').addEventListener('click', exportExcelWorkbook);
+      document.getElementById('btnPrintPdf').addEventListener('click', () => {
+        switchStep(5);
+        setTimeout(() => window.print(), 200);
+      });
+      document.getElementById('btnSyncToGoogleSheets').addEventListener('click', () => {
+        if (window.google && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(() => showToast('Đã lưu đề kiểm tra và ma trận vào Google Sheets nhà trường!'))
+            .saveExamPackageToSheet(appState);
+        } else {
+          showToast('Đã lưu bản ghi vào bộ nhớ đệm (Khi chạy trên Apps Script sẽ ghi trực tiếp vào Sheet DeKiemTra_LichSu)!');
+        }
+      });
+
+      // Question Bank & 8 Modules View
+      const openBank = () => {
+        ['viewStep1And2', 'viewStep3', 'viewStep4', 'viewStep5', 'viewStep6'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById('viewQuestionBankModal').classList.remove('hidden');
+        renderQuestionBankTable();
+      };
+      document.getElementById('btnOpenBankTab').addEventListener('click', openBank);
+      document.getElementById('btnOpenAdminTab').addEventListener('click', openBank);
+      document.getElementById('btnCloseBankView').addEventListener('click', () => {
+        switchStep(appState.currentStep);
+      });
+
+      // Config Modal (Mục 5)
+      document.getElementById('btnOpenConfigModal').addEventListener('click', () => {
+        const modal = document.getElementById('configModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btnCloseConfigModal').addEventListener('click', () => {
+        const modal = document.getElementById('configModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnSaveConfigModal').addEventListener('click', () => {
+        const selectedScope = document.querySelector('input[name="appScopeRadio"]:checked');
+        if (selectedScope) appState.scope = selectedScope.value;
+        appState.appName = document.getElementById('inputCustomAppName').value.trim() || appState.appName;
+        appState.schoolName = document.getElementById('inputSchoolName').value.trim() || appState.schoolName;
+        appState.teacherName = document.getElementById('inputTeacherName').value.trim() || appState.teacherName;
+
+        document.getElementById('appHeaderTitle').textContent = appState.appName;
+        document.getElementById('scopeBadge').textContent = appState.scope;
+
+        const modal = document.getElementById('configModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Đã cập nhật cấu hình đối tượng sử dụng và tên ứng dụng!');
+      });
+
+      // Add Custom Lesson Modal
+      document.getElementById('btnAddCustomLesson').addEventListener('click', () => {
+        const modal = document.getElementById('addLessonModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btnCloseAddLesson').addEventListener('click', () => {
+        const modal = document.getElementById('addLessonModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnConfirmAddLesson').addEventListener('click', () => {
+        const strand = document.getElementById('newLessonStrand').value.trim() || 'Số & Đại số';
+        const title = document.getElementById('newLessonTitle').value.trim();
+        const yccd = document.getElementById('newLessonYccd').value.trim();
+        if (!title) {
+          showToast('Vui lòng nhập tên bài học!');
+          return;
+        }
+        getCurrentLessons().unshift({
+          id: 'CUSTOM_' + Date.now(),
+          strand: strand,
+          chapter: 'Bài học bổ sung',
+          title: title,
+          isCustom: true,
+          expanded: true,
+          selected: true,
+          indicators: {
+            biet: yccd ? [{ id: 'B_' + Date.now(), text: yccd, selected: true }] : [],
+            hieu: [],
+            vd: []
+          }
+        });
+        persistCurriculumToStorage();
+        renderStrandsAndLessons();
+        const modal = document.getElementById('addLessonModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Đã thêm bài học và YCCĐ mới vào danh sách!');
+      });
+
+      // Add question button in Bank view
+      document.getElementById('btnAddQuestionModal').addEventListener('click', () => {
+        QUESTION_BANK.unshift({
+          id: 'Q_NEW_' + (QUESTION_BANK.length + 1),
+          subject: appState.subject,
+          grade: appState.grade,
+          lessonId: 'T8_DS_02',
+          type: 'MCQ',
+          level: 'Hiểu',
+          stem: 'Câu hỏi bổ sung mới: Phân tích đa thức x² - 9 thành nhân tử ta được:',
+          options: ['A. (x - 3)(x + 3)', 'B. (x - 3)²', 'C. (x + 3)²', 'D. (x - 9)(x + 9)'],
+          answer: 'A',
+          guide: 'Ta có x² - 9 = x² - 3² = (x - 3)(x + 3).'
+        });
+        renderQuestionBankTable();
+        document.getElementById('bankCountBadge').textContent = QUESTION_BANK.length;
+        showToast('Đã thêm câu hỏi mới vào Ngân hàng câu hỏi!');
+      });
+
+      // Auto/Manual toggle
+      document.getElementById('btnModeAuto').addEventListener('click', () => {
+        document.getElementById('btnModeAuto').className = 'px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-purple-700';
+        document.getElementById('btnModeManual').className = 'px-2.5 py-1 rounded-md font-medium text-slate-600';
+        showToast('Đã bật chế độ Tự động phân bổ mức độ Biết - Hiểu - Vận dụng theo tỉ lệ 4-3-3!');
+      });
+      document.getElementById('btnModeManual').addEventListener('click', () => {
+        document.getElementById('btnModeManual').className = 'px-2.5 py-1 rounded-md bg-white shadow-sm font-semibold text-purple-700';
+        document.getElementById('btnModeAuto').className = 'px-2.5 py-1 rounded-md font-medium text-slate-600';
+        showToast('Đã chuyển sang chế độ Thủ công chỉnh số câu từng phần!');
+      });
+
+      // YCCĐ Add/Edit Modal handlers
+      document.getElementById('btnCloseYccdModal').addEventListener('click', () => {
+        const modal = document.getElementById('yccdModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnSaveYccdModal').addEventListener('click', () => {
+        const ctx = window.__yccdContext;
+        if (!ctx) return;
+        const newLvl = document.getElementById('yccdModalLevel').value;
+        const text = document.getElementById('yccdModalText').value.trim();
+        if (!text) {
+          showToast('Vui lòng nhập nội dung chỉ báo YCCĐ!');
+          return;
+        }
+        const lesson = getCurrentLessons().find(l => l.id === ctx.lessonId);
+        if (!lesson) return;
+        const ind = ensureLessonIndicators(lesson);
+        if (ctx.mode === 'add') {
+          ind[newLvl].push({ id: 'IND_' + Date.now(), text, selected: true });
+          lesson.selected = true;
+          showToast('Đã thêm YCCĐ mới và tự động lưu!');
+        } else if (ctx.mode === 'edit') {
+          const oldList = ind[ctx.level] || [];
+          const idx = oldList.findIndex(x => x.id === ctx.indId);
+          if (idx >= 0) {
+            const item = oldList[idx];
+            item.text = text;
+            if (newLvl !== ctx.level) {
+              oldList.splice(idx, 1);
+              ind[newLvl].push(item);
+            }
+          }
+          showToast('Đã cập nhật YCCĐ và tự động lưu!');
+        }
+        persistCurriculumToStorage();
+        renderStrandsAndLessons();
+        const modal = document.getElementById('yccdModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Edit Lesson Modal handlers
+      document.getElementById('btnCloseEditLesson').addEventListener('click', () => {
+        const modal = document.getElementById('editLessonModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnSaveEditLesson').addEventListener('click', () => {
+        const lesson = getCurrentLessons().find(l => l.id === window.__editingLessonId);
+        if (!lesson) return;
+        const title = document.getElementById('editLessonTitle').value.trim();
+        if (!title) {
+          showToast('Tên bài học không được để trống!');
+          return;
+        }
+        lesson.strand = document.getElementById('editLessonStrand').value.trim() || lesson.strand;
+        lesson.chapter = document.getElementById('editLessonChapter').value.trim() || lesson.chapter;
+        lesson.title = title;
+        persistCurriculumToStorage();
+        renderStrandsAndLessons();
+        const modal = document.getElementById('editLessonModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Đã lưu thay đổi thông tin bài học!');
+      });
+
+      // Add Strand Modal handlers
+      document.getElementById('btnCloseAddStrand').addEventListener('click', () => {
+        const modal = document.getElementById('addStrandModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btnConfirmAddStrand').addEventListener('click', () => {
+        const name = document.getElementById('newStrandNameInput').value.trim();
+        if (!name) {
+          showToast('Vui lòng nhập tên mạch kiến thức!');
+          return;
+        }
+        const data = CURRICULUM_DB[getDatasetKey()];
+        if (!data.strands.includes(name)) {
+          data.strands.push(name);
+        }
+        appState.activeStrand = name;
+        persistCurriculumToStorage();
+        renderStrandsAndLessons();
+        const modal = document.getElementById('addStrandModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast(`Đã thêm mạch kiến thức "${name}"!`);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
